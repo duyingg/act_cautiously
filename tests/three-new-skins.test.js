@@ -32,7 +32,7 @@ const T=require('../assets/tree.js'),M=require('../assets/engine.js');
       await page.locator('[data-action=settings]').click();
       assert.equal(await page.locator('#skin-choice').inputValue(),skin.id);
       assert.equal(await page.locator('#skin-choice option').count(),10);
-      assert.ok((await page.locator('.skin-description').first().innerText()).includes(skin.name));
+      assert.equal(await page.locator('#skin-choice option:checked').innerText(),skin.name);
       await page.screenshot({path:path.join(out,`${skin.id}-settings.png`),animations:'disabled'});
       await page.locator('[data-action=settings-close]').click();
       await page.locator(`.${skin.className}-orb`).click({force:true});

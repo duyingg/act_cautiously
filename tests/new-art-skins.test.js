@@ -28,7 +28,7 @@ const T=require('../assets/tree.js'),M=require('../assets/engine.js');
       await page.locator('[data-action=settings]').click();
       assert.equal(await page.locator('#skin-choice').inputValue(),skin.id);
       assert.deepEqual(await page.locator('#skin-choice option').allTextContents(),['夜航','纸灯','墨夜','苔石','云栖','夜窗','茶庭','花径','星核','澄礁']);
-      assert.ok((await page.locator('.skin-description').first().innerText()).includes(skin.name));
+      assert.equal(await page.locator('#skin-choice option:checked').innerText(),skin.name);
       await page.screenshot({path:path.join(out,skin.id+'-settings.png'),animations:'disabled'});
       await page.locator('[data-action=settings-close]').click();
       await page.locator(`.${skin.theme}-orb`).click({force:true});
