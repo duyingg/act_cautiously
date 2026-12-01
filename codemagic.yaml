@@ -1,0 +1,34 @@
+workflows:
+  ios-adhoc:
+    name: 三思而后行 iOS Ad Hoc
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      xcode: latest
+      ios_signing:
+        distribution_type: ad_hoc
+        bundle_identifier: cn.shenxing.app
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+      cancel_previous_builds: false
+    scripts:
+      - name: Generate iOS Xcode project
+        script: |
+          gem list -i xcodeproj -v 1.27.0 || gem install xcodeproj -v 1.27.0 --no-document
+          ruby ios/generate_project.rb
+      - name: Verify bridge contract
+        script: node tests/ios-bridge.test.js
+      - name: Configure signing
+        script: xcode-project use-profiles
+      - name: Build signed IPA
+        script: |
+          xcode-project build-ipa --project ios/Shenxing.xcodeproj --scheme Shenxing
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM

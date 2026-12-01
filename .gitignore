@@ -7,6 +7,9 @@
 *.jks
 *.p12
 *.pfx
+*.mobileprovision
+*.cer
+/ios/Shenxing.xcodeproj/
 .env
 .env.*
 !.env.example
