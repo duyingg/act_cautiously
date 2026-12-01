@@ -1,0 +1,67 @@
+/* 星核：观测舱、流体能量核与克制的深空控件。 */
+.skin-stellar-core{
+  --sc-ink:#e8f3fa;--sc-muted:#a7bccd;--sc-line:rgba(137,190,220,.29);
+  --sc-surface:rgba(8,22,42,.78);--sc-surface-strong:rgba(8,21,39,.91);
+  --sc-accent:#68d5ee;--sc-accent-soft:#d7f7ff;--sc-accent-dark:#135672;--sc-hue:0deg;
+  position:relative;isolation:isolate;min-height:100dvh;color:var(--sc-ink);color-scheme:dark;
+  background:#071328 url("./assets/orbital-observatory.png") center center/cover no-repeat;
+  font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+}
+.skin-stellar-core[data-emotion=magenta]{--sc-accent:#d296e9;--sc-accent-soft:#f0daf7;--sc-accent-dark:#52376b;--sc-hue:69deg}
+.skin-stellar-core[data-emotion=amber]{--sc-accent:#e9be86;--sc-accent-soft:#fff1d4;--sc-accent-dark:#765238;--sc-hue:170deg}
+.skin-stellar-core[data-emotion=mint]{--sc-accent:#87dfcf;--sc-accent-soft:#d5fff1;--sc-accent-dark:#1c695f;--sc-hue:-30deg}
+.skin-stellar-core[data-emotion=violet]{--sc-accent:#a8afea;--sc-accent-soft:#e5e7ff;--sc-accent-dark:#424681;--sc-hue:34deg}
+.skin-stellar-core .sc-scrim{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(2,11,29,.22),rgba(2,12,32,.05) 41%,rgba(2,10,27,.32))}
+.skin-stellar-core :focus-visible{outline:2px solid var(--sc-accent-soft);outline-offset:4px}
+.skin-stellar-core .sc-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:max(24px,env(safe-area-inset-top)) 25px 0}
+.skin-stellar-core .sc-brand{color:var(--sc-ink);font:500 19px/1.4 Georgia,"Noto Serif SC",serif;letter-spacing:.17em;text-shadow:0 2px 11px #08152c}
+.skin-stellar-core .sc-text-button{min-width:44px;min-height:44px;padding:9px 3px;border:0;background:transparent;color:var(--sc-ink);font:500 14px/1.4 "Noto Sans SC",sans-serif;cursor:pointer}
+.skin-stellar-core .sc-text-button:hover{color:var(--sc-accent-soft)}
+.skin-stellar-core .sc-home{position:relative;display:grid;place-items:center;min-height:min(760px,calc(100dvh - 77px));padding:28px 20px 112px}
+.skin-stellar-core .sc-orb-wrap{position:relative;display:grid;place-items:center;width:clamp(265px,80vw,365px);aspect-ratio:1}
+.skin-stellar-core .sc-orb-wrap::after{content:"";position:absolute;z-index:-1;left:22%;right:22%;bottom:2%;height:19px;border-radius:50%;background:rgba(84,163,221,.32);filter:blur(19px)}
+.skin-stellar-core .sc-orb{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;height:100%;padding:24%;border:0;border-radius:50%;background:transparent;color:var(--sc-ink);cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;animation:sc-hover 7.8s ease-in-out infinite}
+.skin-stellar-core .sc-orb-art{position:absolute;inset:0;z-index:0;background:url("./assets/plasma-core.png") center/contain no-repeat;transform:translate(var(--sc-art-x,0%),var(--sc-art-y,0%)) rotate(var(--sc-art-angle,0deg)) scale(var(--sc-art-scale,1));filter:hue-rotate(var(--sc-hue)) drop-shadow(0 0 20px rgba(55,180,233,.35)) drop-shadow(0 18px 21px rgba(1,9,27,.45));pointer-events:none}
+.skin-stellar-core .sc-orb-field{position:absolute;inset:26%;z-index:1;border-radius:var(--sc-field-shape,50%);background:radial-gradient(ellipse at var(--sc-field-x,50%) var(--sc-field-y,50%),rgba(5,23,62,.25),rgba(3,17,47,.06) 42%,transparent 71%);box-shadow:inset 0 0 35px rgba(135,228,255,.15);opacity:.5;animation:sc-field-pulse 7.8s ease-in-out infinite;pointer-events:none}
+.skin-stellar-core .sc-orb-label{position:relative;z-index:2;max-width:71%;padding:8px;color:#f2fbff;font:500 clamp(24px,7vw,33px)/1.35 Georgia,"Noto Serif SC",serif;letter-spacing:.08em;text-shadow:0 2px 11px #011329,0 0 18px #011329;overflow-wrap:anywhere}
+.skin-stellar-core .sc-orb:hover .sc-orb-art{filter:hue-rotate(var(--sc-hue)) brightness(1.08) drop-shadow(0 0 27px rgba(69,206,245,.48)) drop-shadow(0 18px 21px rgba(1,9,27,.45))}
+.skin-stellar-core .sc-orb.is-collapsing{opacity:0;animation:none;transition:opacity .15s ease}
+.skin-stellar-core .sc-caption{position:absolute;left:0;right:0;bottom:91px;text-align:center;color:#d1e5ee;font-size:12px;letter-spacing:.16em;text-shadow:0 2px 8px #03152b}
+@keyframes sc-hover{0%,100%{transform:translateY(3px) rotate(-.8deg)}50%{transform:translateY(-6px) rotate(.8deg)}}
+@keyframes sc-field-pulse{0%,100%{opacity:.28;scale:.96}50%{opacity:.65;scale:1.05}}
+
+/* 八个固定能量纹取向；光核的运动对所有情绪保持一致。 */
+.skin-stellar-core[data-orb-variant=angry]{--sc-art-angle:-14deg;--sc-art-scale:1.04;--sc-art-x:1%;--sc-art-y:-1%;--sc-field-x:46%;--sc-field-shape:46% 54% 49% 51%}
+.skin-stellar-core[data-orb-variant=anxious]{--sc-art-angle:8deg;--sc-art-scale:.99;--sc-art-x:-1%;--sc-art-y:1%;--sc-field-x:54%;--sc-field-shape:53% 47% 55% 45%}
+.skin-stellar-core[data-orb-variant=excited]{--sc-art-angle:20deg;--sc-art-scale:1.055;--sc-art-y:-2%;--sc-field-y:45%;--sc-field-shape:48% 52% 45% 55%}
+.skin-stellar-core[data-orb-variant=tired]{--sc-art-angle:-5deg;--sc-art-scale:.97;--sc-art-y:2%;--sc-field-y:55%;--sc-field-shape:55% 45% 52% 48%}
+.skin-stellar-core[data-orb-variant=irritable]{--sc-art-angle:-21deg;--sc-art-scale:1.02;--sc-art-x:2%;--sc-field-x:45%;--sc-field-shape:45% 55% 44% 56%}
+.skin-stellar-core[data-orb-variant=afraid]{--sc-art-angle:13deg;--sc-art-scale:.975;--sc-art-x:-2%;--sc-field-x:56%;--sc-field-shape:56% 44% 52% 48%}
+.skin-stellar-core[data-orb-variant=low]{--sc-art-angle:2deg;--sc-art-scale:.95;--sc-art-y:2%;--sc-field-y:56%;--sc-field-shape:56% 44% 55% 45%}
+.skin-stellar-core[data-orb-variant=downfall]{--sc-art-angle:-18deg;--sc-art-scale:.96;--sc-art-x:-1%;--sc-art-y:2%;--sc-field-y:58%;--sc-field-shape:47% 53% 57% 43%}
+
+/* 点击：光核高速旋拢，随即留下一圈向外扩散的脉冲。 */
+.sc-burst-layer{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none}
+.sc-burst-core{position:absolute;left:var(--burst-x);top:var(--burst-y);width:var(--burst-size);height:var(--burst-size);background:url("./assets/plasma-core.png") center/contain no-repeat;filter:hue-rotate(var(--sc-hue,0deg));animation:sc-core-collapse .75s cubic-bezier(.59,.07,.83,.46) both}
+.sc-burst-pulse{position:absolute;left:var(--burst-x);top:var(--burst-y);width:var(--burst-size);height:var(--burst-size);border:2px solid var(--sc-accent,#68d5ee);border-radius:50%;box-shadow:0 0 19px var(--sc-accent,#68d5ee),inset 0 0 16px var(--sc-accent,#68d5ee);animation:sc-pulse-out .65s ease-out .22s both}
+.sc-burst-flare{position:absolute;left:var(--burst-x);top:var(--burst-y);width:var(--burst-size);height:var(--burst-size);border-radius:50%;background:radial-gradient(circle,rgba(226,252,255,.75),rgba(124,222,249,.18) 34%,transparent 66%);animation:sc-flare .52s ease-out .19s both}
+@keyframes sc-core-collapse{0%{opacity:1;transform:translate(calc(-50% + var(--sc-art-x,0%)),calc(-50% + var(--sc-art-y,0%))) rotate(var(--sc-art-angle,0deg)) scale(var(--sc-art-scale,1))}65%{opacity:.94;transform:translate(-50%,-50%) rotate(240deg) scale(.57)}100%{opacity:0;transform:translate(-50%,-50%) rotate(620deg) scale(.04)}}
+@keyframes sc-pulse-out{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}24%{opacity:.92}100%{opacity:0;transform:translate(-50%,-50%) scale(1.9)}}
+@keyframes sc-flare{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}40%{opacity:.9;transform:translate(-50%,-50%) scale(.74)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.19)}}
+
+/* 可选聊天、输入和按钮变色。 */
+.skin-stellar-core .sc-panel{padding:20px;border:1px solid var(--sc-line);border-radius:19px;background:var(--sc-surface);box-shadow:0 17px 40px rgba(0,6,20,.36);backdrop-filter:blur(17px)}
+.skin-stellar-core .sc-panel-title{margin:0 0 15px;color:var(--sc-accent-soft);font:500 18px/1.5 Georgia,"Noto Serif SC",serif;letter-spacing:.03em}
+.skin-stellar-core .sc-chat{display:flex;flex-direction:column;gap:12px}
+.skin-stellar-core .sc-bubble{max-width:88%;padding:12px 15px;border:1px solid var(--sc-line);border-radius:15px;line-height:1.65;overflow-wrap:anywhere}
+.skin-stellar-core .sc-bubble--assistant{align-self:flex-start;border-bottom-left-radius:5px;background:rgba(22,45,70,.92);color:var(--sc-ink)}
+.skin-stellar-core .sc-bubble--user{align-self:flex-end;border-bottom-right-radius:5px;background:color-mix(in srgb,var(--sc-accent) 25%,#152d4a);color:#f1faff}
+.skin-stellar-core .sc-input-row{display:flex;align-items:flex-end;gap:9px;padding:8px;border:1px solid var(--sc-line);border-radius:15px;background:var(--sc-surface-strong)}
+.skin-stellar-core .sc-input{flex:1;min-width:0;min-height:44px;max-height:160px;resize:vertical;padding:10px;border:0;background:transparent;color:var(--sc-ink);font:16px/1.5 "Noto Sans SC",sans-serif}
+.skin-stellar-core .sc-input::placeholder{color:var(--sc-muted)}
+.skin-stellar-core .sc-button{min-height:44px;padding:10px 17px;border:1px solid var(--sc-accent);border-radius:10px;background:var(--sc-accent);color:#092737;font:600 14px/1.3 "Noto Sans SC",sans-serif;cursor:pointer}
+.skin-stellar-core .sc-button:hover{filter:brightness(1.1)}
+.skin-stellar-core .sc-button:disabled{opacity:.5;cursor:not-allowed}
+.skin-stellar-core .sc-button--quiet{background:rgba(23,46,69,.78);color:var(--sc-ink);border-color:var(--sc-line)}
+@media(max-width:360px){.skin-stellar-core .sc-header{padding-inline:18px}.skin-stellar-core .sc-bubble{max-width:94%}}
+@media(prefers-reduced-motion:reduce){.skin-stellar-core .sc-orb,.skin-stellar-core .sc-orb-field{animation:none!important}.sc-burst-layer{display:none!important}}

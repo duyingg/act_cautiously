@@ -1,0 +1,18 @@
+/* Runtime controls for the imported 浅汀 skin and optional local backgrounds. */
+#skin-backdrop{position:fixed;inset:0;z-index:0;pointer-events:none;background-position:center;background-size:cover;background-attachment:fixed;filter:brightness(var(--skin-brightness,1)) contrast(var(--skin-contrast,1)) saturate(var(--skin-saturation,1)) hue-rotate(var(--skin-hue,0deg));transition:filter .2s ease,background-image .2s ease}
+#skin-backdrop:after{content:"";position:absolute;inset:0;background:var(--skin-rgb-overlay,transparent);mix-blend-mode:color;pointer-events:none}
+#app{position:relative;z-index:1}
+#toast{z-index:110}
+.emotion-orb{filter:var(--skin-emotion-filter,none)}
+.skin-description{color:#607b87}
+.skin-mode button.active{background:#dcebe5;border-color:#5b8b7b;color:#315f50}
+.skin-status{color:#607b87}
+.skin-control{color:#355c6c}
+.skin-control input[type=range]{accent-color:#5a8a7a}
+.skin-control input[type=color]{border:1px solid #ffffffd9;border-radius:10px;background:#ffffffad}
+.skin-control output{color:inherit;font-variant-numeric:tabular-nums}
+.skin-clear{border:0;background:none;color:#66818e}
+.skin-file{display:none}
+/* State tiles remain tappable while vertical drags pan the document. */
+.shell[data-page=editor] .tree-name{touch-action:pan-y}
+@media(prefers-reduced-motion:reduce){#skin-backdrop{transition:none}}

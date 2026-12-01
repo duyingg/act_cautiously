@@ -1,0 +1,28 @@
+/* Shared UI structure after skin colors: retain the skin's surfaces on useful controls. */
+.shell[data-page=editor] .tree-editor{
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  backdrop-filter:none;
+}
+.shell[data-page=editor] .tree-toolbar{border-bottom:0;padding-inline:6px}
+.shell[data-page=editor] .tree-browser{padding:6px 0}
+.shell[data-page=editor] .tree-edit-row{box-shadow:none}
+.shell[data-page=editor] > .tool-row{background:transparent;box-shadow:none}
+.shell[data-page=settings] .settings-group{border:0;box-shadow:none}
+.shell[data-page=settings] .text-preview{
+  border-width:0 0 0 2px;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.shell[data-page=community] .community-empty,
+.shell[data-page=community] .community-own{
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  padding:2px 0;
+}
+.shell[data-page=search] .searchbar{box-shadow:none}

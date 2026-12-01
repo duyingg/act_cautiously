@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const why=require('../assets/why.js');
+assert.equal(why.question(''), '你想要做什么?');
+assert.equal(why.question('学习中文'),'你为什么想要学习中文');
+assert.equal(why.question('去旅行'),'你为什么想要去旅行');
+assert.equal(why.question('开心'),'你为什么开心');
+assert.equal(why.question('更自由'),'你为什么更自由');
+assert.equal(why.question('有钱'),'你为什么有钱');
+assert.equal(why.question('想去旅行'),'你为什么想去旅行');
+assert.equal(why.question('焦虑'),'你为什么焦虑');
+assert.equal(why.question('不想工作'),'你为什么不想工作');
+console.log('PASS: 动词与形容词开头的连续提问句式');

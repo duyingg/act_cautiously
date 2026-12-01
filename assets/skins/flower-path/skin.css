@@ -1,0 +1,72 @@
+/* 花径：晨雾野花与带露水的花草球。视觉规则仅作用于此皮肤。 */
+.skin-flower-path {
+  --flower-ink:#384536;
+  --flower-muted:#5f6b5c;
+  --flower-line:rgba(99,119,88,.31);
+  --flower-surface:rgba(255,253,244,.82);
+  --flower-surface-strong:rgba(252,251,240,.94);
+  --flower-accent:#526f57;
+  --flower-accent-dark:#385341;
+  --flower-accent-soft:#e7efd9;
+  --flower-blossom:#b86d83;
+  position:relative;isolation:isolate;min-height:100dvh;
+  color:var(--flower-ink);color-scheme:light;
+  background:#e7e9dc url("./assets/wildflower-path.png") center center/cover no-repeat;
+  font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+}
+.skin-flower-path[data-emotion=rose]{--flower-accent:#966277;--flower-accent-dark:#75485e;--flower-accent-soft:#f6e6e8;--flower-blossom:#bd7184}
+.skin-flower-path[data-emotion=sky]{--flower-accent:#547b8a;--flower-accent-dark:#395e6c;--flower-accent-soft:#e0edf1;--flower-blossom:#9b8198}
+.skin-flower-path[data-emotion=sun]{--flower-accent:#997543;--flower-accent-dark:#78592f;--flower-accent-soft:#f6ebca;--flower-blossom:#bf8a72}
+.skin-flower-path[data-emotion=dusk]{--flower-accent:#6e657e;--flower-accent-dark:#534b63;--flower-accent-soft:#ece8f0;--flower-blossom:#aa788f}
+.skin-flower-path .flower-veil{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(244,248,239,.24),rgba(252,249,233,.12) 42%,rgba(246,245,227,.35))}
+.skin-flower-path :focus-visible{outline:2px solid var(--flower-accent-dark);outline-offset:4px}
+.skin-flower-path .flower-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:max(24px,env(safe-area-inset-top)) 25px 0}
+.skin-flower-path .flower-brand{color:#334537;font:500 19px/1.4 Georgia,"Noto Serif SC",serif;letter-spacing:.17em;text-shadow:0 1px 11px #fff9ed}
+.skin-flower-path .flower-text-button{min-width:44px;min-height:44px;padding:9px 3px;border:0;background:transparent;color:var(--flower-ink);font:500 14px/1.4 "Noto Sans SC",sans-serif;cursor:pointer}
+.skin-flower-path .flower-home{position:relative;display:grid;place-items:center;min-height:min(760px,calc(100dvh - 77px));padding:30px 20px 116px}
+.skin-flower-path .flower-orb-wrap{position:relative;display:grid;place-items:center;width:clamp(265px,80vw,365px);aspect-ratio:1}
+.skin-flower-path .flower-orb-wrap::after{content:"";position:absolute;z-index:-1;left:23%;right:23%;bottom:2%;height:20px;border-radius:50%;background:rgba(78,97,70,.25);filter:blur(17px)}
+.skin-flower-path .flower-orb{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;height:100%;padding:26%;border:0;border-radius:50%;background:transparent;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;animation:flower-idle 8s ease-in-out infinite}
+.skin-flower-path .flower-orb-art{position:absolute;inset:0;z-index:1;background:url("./assets/meadow-orb.png") center/contain no-repeat;transform:translate(var(--flower-art-x,0%),var(--flower-art-y,0%)) rotate(var(--flower-art-angle,0deg)) scale(var(--flower-art-scale,1));filter:drop-shadow(0 15px 19px rgba(56,70,50,.22));pointer-events:none}
+.skin-flower-path .flower-orb-haze{position:absolute;inset:27%;z-index:0;border-radius:var(--flower-haze-shape,50%);background:radial-gradient(ellipse at var(--flower-haze-x,50%) var(--flower-haze-y,48%),rgba(255,255,244,.98),rgba(250,250,230,.8) 47%,rgba(236,242,219,.14) 78%,transparent);filter:blur(8px);pointer-events:none}
+.skin-flower-path .flower-orb-dew{position:absolute;inset:15%;z-index:2;border-radius:50%;background:radial-gradient(ellipse at 24% 21%,rgba(255,255,255,.45),transparent 32%);mix-blend-mode:screen;opacity:.45;animation:flower-dew-shift 8s ease-in-out infinite;pointer-events:none}
+.skin-flower-path .flower-orb-label{position:relative;z-index:3;max-width:64%;padding:7px;color:#344536;font:500 clamp(24px,7vw,33px)/1.35 Georgia,"Noto Serif SC",serif;letter-spacing:.07em;text-shadow:0 1px 5px #fffdf4,0 0 15px #fffdf4;overflow-wrap:anywhere}
+.skin-flower-path .flower-orb:hover .flower-orb-art{filter:brightness(1.045) drop-shadow(0 18px 22px rgba(56,70,50,.25))}
+.skin-flower-path .flower-orb.is-blooming{opacity:0;animation:none;transition:opacity .17s ease}
+.skin-flower-path .flower-caption{position:absolute;left:0;right:0;bottom:92px;text-align:center;color:#435a46;font-size:12px;letter-spacing:.15em;text-shadow:0 1px 8px #fffdf1}
+@keyframes flower-idle{0%,100%{transform:translateY(3px) rotate(-.6deg)}50%{transform:translateY(-6px) rotate(.6deg)}}
+@keyframes flower-dew-shift{0%,100%{opacity:.25;transform:translate(-2%,2%)}50%{opacity:.6;transform:translate(3%,-3%)}}
+
+/* 八个固定取向只改变原素材和中心柔光的外观；不设置任何情绪专属运动。 */
+.skin-flower-path[data-orb-variant=angry]{--flower-art-angle:-12deg;--flower-art-scale:1.035;--flower-art-x:1%;--flower-art-y:-1%;--flower-haze-x:46%;--flower-haze-shape:45% 55% 48% 52%}
+.skin-flower-path[data-orb-variant=anxious]{--flower-art-angle:7deg;--flower-art-scale:.985;--flower-art-x:-1%;--flower-art-y:1%;--flower-haze-x:54%;--flower-haze-shape:52% 48% 54% 46%}
+.skin-flower-path[data-orb-variant=excited]{--flower-art-angle:18deg;--flower-art-scale:1.055;--flower-art-y:-2%;--flower-haze-y:44%;--flower-haze-shape:48% 52% 45% 55%}
+.skin-flower-path[data-orb-variant=tired]{--flower-art-angle:-4deg;--flower-art-scale:.97;--flower-art-y:2%;--flower-haze-y:55%;--flower-haze-shape:54% 46% 53% 47%}
+.skin-flower-path[data-orb-variant=irritable]{--flower-art-angle:-19deg;--flower-art-scale:1.02;--flower-art-x:2%;--flower-haze-x:45%;--flower-haze-shape:46% 54% 45% 55%}
+.skin-flower-path[data-orb-variant=afraid]{--flower-art-angle:12deg;--flower-art-scale:.975;--flower-art-x:-2%;--flower-haze-x:56%;--flower-haze-shape:55% 45% 52% 48%}
+.skin-flower-path[data-orb-variant=low]{--flower-art-angle:2deg;--flower-art-scale:.95;--flower-art-y:2%;--flower-haze-y:56%;--flower-haze-shape:56% 44% 55% 45%}
+.skin-flower-path[data-orb-variant=downfall]{--flower-art-angle:-16deg;--flower-art-scale:.96;--flower-art-x:-1%;--flower-art-y:2%;--flower-haze-y:58%;--flower-haze-shape:47% 53% 56% 44%}
+
+/* 点击转场：花团一次绽放，原图切片乘晨风向外上方飘散。 */
+.flower-burst-layer{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none}
+.flower-burst-glow{position:absolute;left:var(--burst-x);top:var(--burst-y);width:var(--burst-size);height:var(--burst-size);border-radius:50%;background:radial-gradient(circle,rgba(255,255,229,.82),rgba(245,218,211,.29) 39%,transparent 72%);animation:flower-glow .65s ease-out both}
+.flower-burst-petal{position:absolute;left:var(--burst-x);top:var(--burst-y);width:var(--burst-size);height:var(--burst-size);background:url("./assets/meadow-orb.png") center/contain no-repeat;clip-path:var(--petal-clip);filter:drop-shadow(0 4px 5px rgba(108,107,80,.12));animation:flower-petal-away .95s cubic-bezier(.18,.65,.22,1) both;animation-delay:var(--petal-delay)}
+@keyframes flower-glow{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}32%{opacity:1;transform:translate(-50%,-50%) scale(1.09)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.35)}}
+@keyframes flower-petal-away{0%{opacity:1;transform:translate(calc(-50% + var(--flower-art-x,0%)),calc(-50% + var(--flower-art-y,0%))) rotate(var(--flower-art-angle,0deg)) scale(var(--flower-art-scale,1))}30%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--flower-art-x,0%) + var(--petal-x)),calc(-50% + var(--flower-art-y,0%) + var(--petal-y))) rotate(calc(var(--flower-art-angle,0deg) + var(--petal-angle))) scale(.78)}}
+
+/* 可选聊天控件映射。 */
+.skin-flower-path .flower-panel{padding:20px;border:1px solid var(--flower-line);border-radius:23px;background:var(--flower-surface);box-shadow:0 14px 36px rgba(66,78,55,.14);backdrop-filter:blur(13px)}
+.skin-flower-path .flower-panel-title{margin:0 0 14px;color:var(--flower-accent-dark);font:500 18px/1.5 Georgia,"Noto Serif SC",serif;letter-spacing:.03em}
+.skin-flower-path .flower-chat{display:flex;flex-direction:column;gap:12px}
+.skin-flower-path .flower-bubble{max-width:88%;padding:12px 15px;border:1px solid var(--flower-line);border-radius:17px;line-height:1.65;overflow-wrap:anywhere}
+.skin-flower-path .flower-bubble--assistant{align-self:flex-start;border-bottom-left-radius:5px;background:rgba(255,254,246,.94);color:var(--flower-ink)}
+.skin-flower-path .flower-bubble--user{align-self:flex-end;border-bottom-right-radius:5px;background:color-mix(in srgb,var(--flower-accent-soft) 75%,white);color:#374537}
+.skin-flower-path .flower-input-row{display:flex;align-items:flex-end;gap:9px;padding:8px;border:1px solid var(--flower-line);border-radius:16px;background:var(--flower-surface-strong)}
+.skin-flower-path .flower-input{flex:1;min-width:0;min-height:44px;max-height:160px;resize:vertical;padding:10px;border:0;background:transparent;color:var(--flower-ink);font:16px/1.5 "Noto Sans SC",sans-serif}
+.skin-flower-path .flower-input::placeholder{color:var(--flower-muted)}
+.skin-flower-path .flower-button{min-height:44px;padding:10px 17px;border:1px solid var(--flower-accent-dark);border-radius:11px;background:var(--flower-accent);color:#fffdf4;font:600 14px/1.3 "Noto Sans SC",sans-serif;cursor:pointer}
+.skin-flower-path .flower-button:hover{filter:brightness(.95)}
+.skin-flower-path .flower-button:disabled{opacity:.5;cursor:not-allowed}
+.skin-flower-path .flower-button--quiet{background:rgba(255,254,246,.82);color:var(--flower-accent-dark);border-color:var(--flower-line)}
+@media(max-width:360px){.skin-flower-path .flower-header{padding-inline:18px}.skin-flower-path .flower-bubble{max-width:94%}}
+@media(prefers-reduced-motion:reduce){.skin-flower-path .flower-orb,.skin-flower-path .flower-orb-dew{animation:none!important}.flower-burst-layer{display:none!important}}

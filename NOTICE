@@ -1,0 +1,13 @@
+# License scope
+
+The MIT license applies to the project's program source code, build scripts,
+tests and technical documentation.
+
+Skin illustrations, backgrounds, icons, concept images and design artwork
+under assets/, res/, design/ and docs/ are excluded from the MIT license.
+Their inclusion in this repository does not grant an additional license to
+reuse or redistribute the artwork separately. Rights remain with their
+respective rights holders. Any separate asset license takes precedence.
+
+CSS and JavaScript that implement the skins are program source code and are
+covered by the MIT license, except for embedded artwork.

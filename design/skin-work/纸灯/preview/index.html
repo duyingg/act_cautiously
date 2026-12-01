@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>纸灯 · 皮肤预览</title>
+  <link rel="stylesheet" href="../skin.css">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#cbb69b}.skin-paper-lantern{max-width:480px;min-height:100dvh;margin:auto;box-shadow:0 0 0 1px #ad957b}
+    .preview-toggle{position:fixed;z-index:10;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:5px;padding:5px;border:1px solid #c49a73;border-radius:999px;background:#fff8e9f2;box-shadow:0 6px 25px #65452d33}
+    .preview-toggle button{min-width:78px;padding:9px 12px;border:0;border-radius:999px;background:transparent;color:#695446;cursor:pointer}.preview-toggle button[aria-current=true]{background:#b66c42;color:#fffaf0}
+    .preview-chat{display:none;padding:25px 22px 90px}.preview-chat:not([hidden]){display:block}.preview-home[hidden],.preview-chat[hidden]{display:none}
+    .preview-chat .paper-panel{margin:22px 0 16px}.preview-chat .paper-chat{min-height:228px}.preview-color{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}.preview-color button{padding:8px 12px;border:1px solid #c9aa87;border-radius:999px;background:#fff7e8;color:#584437;cursor:pointer}.preview-note{margin:17px 2px;color:#6d5a4a;font-size:12px;line-height:1.6}.paper-button{white-space:nowrap}
+    .variant-picker{position:fixed;z-index:10;left:50%;bottom:78px;transform:translateX(-50%);width:min(350px,calc(100vw - 24px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;border:1px solid #c49a73;border-radius:17px;background:#fff8e9ee;box-shadow:0 8px 22px #65452d26}
+    .variant-picker button{min-height:37px;border:0;border-radius:9px;background:transparent;color:#695446;cursor:pointer}.variant-picker button[aria-pressed=true]{background:#b66c42;color:#fffaf0}
+    body.show-chat .variant-picker{display:none}.paper-caption{bottom:185px!important}
+  </style>
+</head>
+<body>
+<main class="skin-paper-lantern" data-emotion="warm" data-orb-variant="angry" id="skin">
+  <div class="paper-veil" aria-hidden="true"></div>
+  <section class="preview-home" id="home">
+    <header class="paper-header"><span class="paper-brand">慎行</span><button class="paper-text-button" type="button" id="edit">编辑</button></header>
+    <div class="paper-home"><div class="paper-orb-wrap"><button class="paper-orb" type="button" id="orb" aria-label="进入生气"><span class="paper-orb-center" aria-hidden="true"></span><span class="paper-orb-art" aria-hidden="true"></span><span class="paper-orb-light" aria-hidden="true"></span><span class="paper-orb-label">生气</span></button></div><div class="paper-caption">切换 8 种纸芯，再轻触情绪球</div></div>
+  </section>
+  <section class="preview-chat" id="chat" hidden>
+    <header class="paper-header" style="padding:0"><button class="paper-text-button" type="button" id="back" aria-label="返回">‹ 返回</button><span class="paper-brand">生气</span><span style="width:55px"></span></header>
+    <div class="paper-panel"><h2 class="paper-panel-title">写给此刻的自己</h2><div class="paper-chat" id="messages"><div class="paper-bubble paper-bubble--assistant">不用急着整理好所有心情。先从这一刻开始，好吗？</div><div class="paper-bubble paper-bubble--user">好，我先写下眼前的事。</div></div></div>
+    <form class="paper-input-row" id="form"><textarea class="paper-input" id="input" rows="1" placeholder="写下这一刻…" aria-label="输入消息"></textarea><button class="paper-button" type="submit">发送</button></form>
+    <div class="preview-color" aria-label="情绪色组"><button type="button" data-color="warm">暖色</button><button type="button" data-color="cool">清凉</button><button type="button" data-color="blue">安静</button><button type="button" data-color="rose">柔软</button><button type="button" data-color="violet">思念</button></div>
+    <p class="preview-note">这里只演示皮肤效果，不连接真实聊天或用户数据。点击首页情绪球可观看纸片破碎转场。</p>
+  </section>
+</main>
+<nav class="variant-picker" aria-label="情绪球造型"><button type="button" data-variant="angry" aria-pressed="true">生气</button><button type="button" data-variant="anxious" aria-pressed="false">焦虑</button><button type="button" data-variant="excited" aria-pressed="false">兴奋</button><button type="button" data-variant="tired" aria-pressed="false">疲惫</button><button type="button" data-variant="irritable" aria-pressed="false">烦躁</button><button type="button" data-variant="afraid" aria-pressed="false">害怕</button><button type="button" data-variant="low" aria-pressed="false">低落</button><button type="button" data-variant="downfall" aria-pressed="false">堕落</button></nav>
+<nav class="preview-toggle" aria-label="预览页面"><button type="button" data-page="home" aria-current="true">首页</button><button type="button" data-page="chat" aria-current="false">聊天控件</button></nav>
+<script src="../skin.js"></script>
+<script>
+  const skin=document.getElementById('skin'),home=document.getElementById('home'),chat=document.getElementById('chat'),orb=document.getElementById('orb');
+  function show(page){home.hidden=page!=='home';chat.hidden=page!=='chat';document.body.classList.toggle('show-chat',page==='chat');document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.page===page)));}
+  document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+  document.querySelectorAll('[data-variant]').forEach(b=>b.addEventListener('click',()=>{skin.dataset.orbVariant=b.dataset.variant;orb.querySelector('.paper-orb-label').textContent=b.textContent;chat.querySelector('.paper-brand').textContent=b.textContent;orb.setAttribute('aria-label','进入'+b.textContent);document.querySelectorAll('[data-variant]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
+  document.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>skin.dataset.emotion=b.dataset.color));
+  orb.addEventListener('click',()=>PaperLanternSkin.playBurst(orb,()=>show('chat')));
+  document.getElementById('back').addEventListener('click',()=>show('home'));
+  document.getElementById('edit').addEventListener('click',()=>show('chat'));
+  document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('input'),value=input.value.trim();if(!value)return;const bubble=document.createElement('div');bubble.className='paper-bubble paper-bubble--user';bubble.textContent=value;document.getElementById('messages').append(bubble);input.value='';});
+</script>
+</body>
+</html>

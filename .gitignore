@@ -1,0 +1,22 @@
+# Local builds and release binaries
+/build/
+/releases/
+
+# Signing material and credentials
+*.keystore
+*.jks
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+local.properties
+
+# Tool caches and editor state
+node_modules/
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

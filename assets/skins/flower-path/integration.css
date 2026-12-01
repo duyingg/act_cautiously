@@ -1,0 +1,39 @@
+/* Program layout for the art team's Flower Path skin. Original skin.css and skin.js stay untouched. */
+body.skin-flower-path{--bg:#e7e9dc;--paper:#fffdf4df;--ink:#384536;--muted:#5f6b5c;--green:#526f57;--soft:#e7efd9;--line:#6377584a;--lime:#dce8d2;--shadow:0 14px 34px #425e3724;background:#e7e9dc url('./assets/wildflower-path.png') center / cover fixed no-repeat;color:var(--flower-ink)}
+.skin-flower-path .shell{background:transparent;color:var(--flower-ink)}
+.skin-flower-path .home-header.flower-header{position:absolute;top:0;left:0;right:0;z-index:5;padding:max(25px,env(safe-area-inset-top)) 25px 0;color:var(--flower-ink)}
+.skin-flower-path .home-brand.flower-brand,.skin-flower-path .flower-header .flower-text-button{font:500 16px/1.4 Georgia,"Noto Serif SC",serif;letter-spacing:.04em;color:var(--flower-ink)}
+.skin-flower-path .home-stage.flower-home{position:absolute;inset:0;min-height:100dvh;padding:70px 20px 95px;display:grid;place-items:center;touch-action:pan-y}
+.skin-flower-path .flower-orb-wrap{translate:0 -5vh}
+.skin-flower-path .flower-orb-art{filter:var(--skin-emotion-filter,none) drop-shadow(0 13px 16px #38463247)}
+.skin-flower-path .emotion-orb-label.flower-orb-label{margin:0;width:auto}
+.skin-flower-path .root-dots{top:76%}.skin-flower-path .root-dot{background:#5f6b5c80;box-shadow:none}.skin-flower-path .root-dot.active{background:var(--flower-accent);box-shadow:0 0 10px var(--flower-accent)}
+.skin-flower-path .home-stage[data-swipe=left] .flower-orb-wrap{animation:flower-swipe-left .3s ease-out both}.skin-flower-path .home-stage[data-swipe=right] .flower-orb-wrap{animation:flower-swipe-right .3s ease-out both}
+body.skin-flower-path[data-swipe-effect=none] .home-stage[data-swipe] .flower-orb-wrap{animation:none}body.skin-flower-path[data-swipe-effect=fade] .home-stage[data-swipe] .flower-orb-wrap{animation:flower-swipe-fade .3s ease-out both}
+@keyframes flower-swipe-left{from{opacity:.4;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}@keyframes flower-swipe-right{from{opacity:.4;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}@keyframes flower-swipe-fade{from{opacity:.25}to{opacity:1}}
+.skin-flower-path .header,.skin-flower-path .edit-header,.skin-flower-path .settings-header{background:transparent;backdrop-filter:none;color:var(--flower-ink)}
+.skin-flower-path .header .back,.skin-flower-path .edit-header .back,.skin-flower-path .settings-header .back,.skin-flower-path .edit-header strong,.skin-flower-path .settings-header h1,.skin-flower-path .header-center,.skin-flower-path .home-edit,.skin-flower-path .home-settings,.skin-flower-path .edit-button,.skin-flower-path .text-button{color:var(--flower-ink)}
+.skin-flower-path .edit-button{background:transparent;border:0;box-shadow:none}
+.skin-flower-path .state-name h1,.skin-flower-path .review-header h1,.skin-flower-path .review-stats h2,.skin-flower-path .review-history h2,.skin-flower-path .review-notes h2{color:var(--flower-ink)}
+.skin-flower-path .state-content{padding-top:0}
+.skin-flower-path .reminder.flower-panel,.skin-flower-path .why-panel.flower-panel{background:var(--flower-surface);border:1px solid var(--flower-line);color:var(--flower-ink);box-shadow:0 14px 34px #425e3724;backdrop-filter:blur(12px)}
+.skin-flower-path .reminder .words{color:var(--flower-ink)}.skin-flower-path .why-panel h2.flower-panel-title{color:var(--flower-accent)}
+.skin-flower-path .why-question.flower-bubble{display:block;max-width:100%;width:max-content;margin:0 0 16px;font-size:18px}
+.skin-flower-path #why-form.flower-input-row{display:flex;flex-direction:row;align-items:flex-end;gap:8px;padding:8px;background:var(--flower-surface-strong);border:1px solid var(--flower-line)}
+.skin-flower-path #why-input.flower-input{width:auto;flex:1;min-height:56px;max-height:160px;border:0;background:transparent;color:var(--flower-ink);padding:10px 8px}.skin-flower-path #why-form .flower-button{align-self:flex-end;min-width:70px;min-height:44px}
+.skin-flower-path .warning,.skin-flower-path .searchbar,.skin-flower-path .result,.skin-flower-path .empty,.skin-flower-path .tree-editor,.skin-flower-path .tree-edit-row,.skin-flower-path .settings-group,.skin-flower-path .backup-card,.skin-flower-path .dialog,.skin-flower-path .more-fields,.skin-flower-path .concept-name,.skin-flower-path .concept-reminder,.skin-flower-path .field,.skin-flower-path .concept-option,.skin-flower-path .note-input,.skin-flower-path .draft-card{background:var(--flower-surface);border:1px solid var(--flower-line);color:var(--flower-ink);box-shadow:0 10px 32px #425e371f;backdrop-filter:blur(12px)}
+.skin-flower-path .settings-group{border-radius:20px}
+.skin-flower-path .searchbar input,.skin-flower-path .concept-name,.skin-flower-path .concept-reminder,.skin-flower-path .field,.skin-flower-path .note-input,.skin-flower-path .text-preview,.skin-flower-path .stat-name,.skin-flower-path .stat-count,.skin-flower-path .stat-rate,.skin-flower-path .session-row strong,.skin-flower-path .note-card p{color:var(--flower-ink)}
+.skin-flower-path input::placeholder,.skin-flower-path textarea::placeholder{color:var(--flower-muted)}
+.skin-flower-path .search-icon,.skin-flower-path .result strong,.skin-flower-path .tree-name,.skin-flower-path .concept-label,.skin-flower-path .more-fields summary,.skin-flower-path .settings-group h2,.skin-flower-path .settings-row,.skin-flower-path .settings-link,.skin-flower-path .settings-static,.skin-flower-path .backup-card h3,.skin-flower-path .review-section-title h2{color:var(--flower-ink)}
+.skin-flower-path .scope-note,.skin-flower-path .skin-description,.skin-flower-path .skin-status,.skin-flower-path .skin-control,.skin-flower-path .settings-row small,.skin-flower-path .settings-link small,.skin-flower-path .settings-footnote,.skin-flower-path .backup-card p,.skin-flower-path .quiet,.skin-flower-path .draft-state,.skin-flower-path .review-empty,.skin-flower-path .result-path,.skin-flower-path .search-meta{color:var(--flower-muted)}
+.skin-flower-path .settings-row,.skin-flower-path .settings-link,.skin-flower-path .settings-static,.skin-flower-path .stat-row,.skin-flower-path .session-row{border-color:var(--flower-line)}
+.skin-flower-path .settings-row select,.skin-flower-path .preference-card select,.skin-flower-path .skin-control input[type=color],.skin-flower-path .text-preview{background:#e7efd9;color:var(--flower-ink);border:1px solid var(--flower-line)}
+.skin-flower-path .skin-control input[type=range]{accent-color:var(--flower-accent)}.skin-flower-path .skin-mode button.active{background:#dce8d2;color:var(--flower-ink);border-color:var(--flower-accent)}
+.skin-flower-path .primary,.skin-flower-path .secondary,.skin-flower-path .note-save,.skin-flower-path .clear-search,.skin-flower-path .move{background:var(--flower-accent);color:#fffdf4;border:1px solid var(--flower-accent);box-shadow:none}
+.skin-flower-path .quiet-button,.skin-flower-path .skin-clear,.skin-flower-path .tool-row,.skin-flower-path .add-note{background:#f4f5e9;color:var(--flower-ink);border-color:var(--flower-line)}
+.skin-flower-path .stat-track{background:#5f6b5c30}.skin-flower-path .stat-track i{background:var(--flower-accent)}
+.skin-flower-path .note-card{background:#e7efd9;color:var(--flower-ink)}.skin-flower-path .editor-footer{background:#e7e9dce8;color:var(--flower-muted)}.skin-flower-path .overlay{background:#1c2a2099}
+.skin-flower-path .dialog h3{color:var(--flower-accent)}.skin-flower-path .dialog p{color:var(--flower-muted)}.skin-flower-path .danger,.skin-flower-path .settings-danger strong{color:#a25255}.skin-flower-path #toast{background:#f4f5e9;color:var(--flower-ink);border-color:var(--flower-line)}
+@media(prefers-reduced-motion:reduce){.skin-flower-path .home-stage[data-swipe] .flower-orb-wrap{animation:none}}
+

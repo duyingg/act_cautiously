@@ -1,0 +1,59 @@
+/* Map the art team's Paper Lantern skin onto the current app structure. */
+body.skin-paper-lantern{
+  --bg:#f7ecd6;--paper:#fff9e9e8;--ink:#43372f;--muted:#736458;
+  --green:#8c472c;--soft:#f1dfc3;--line:#a6785940;--lime:#fff8e8;
+  --shadow:0 12px 34px #73502c24;
+  background:#f7ecd6 url('./assets/paper-ginkgo.png') center / cover fixed no-repeat;
+  color:var(--paper-ink);
+}
+body.skin-paper-lantern.editor-view,body.skin-paper-lantern[data-page=review]{background:#f7ecd6 url('./assets/paper-ginkgo.png') center / cover fixed no-repeat}
+.skin-paper-lantern .paper-veil{z-index:0}
+.skin-paper-lantern .shell{background:transparent;color:var(--paper-ink)}
+.skin-paper-lantern .home-header.paper-header{position:absolute;top:0;left:0;right:0;z-index:5;color:var(--paper-ink)}
+.skin-paper-lantern .home-brand.paper-brand,.skin-paper-lantern .home-edit,.skin-paper-lantern .home-settings{color:var(--paper-ink);text-shadow:0 1px 8px #fff9ebcc}
+.skin-paper-lantern .paper-header .paper-brand,.skin-paper-lantern .paper-header .paper-text-button{font:500 16px/1.4 Georgia,"Noto Serif SC",serif;letter-spacing:.04em}
+.skin-paper-lantern .home-stage.paper-home{position:absolute;inset:0;min-height:100dvh;padding:70px 20px 95px;display:grid;place-items:center;touch-action:pan-y}
+.skin-paper-lantern .paper-orb-wrap{translate:0 -5vh}
+.skin-paper-lantern .emotion-orb.paper-orb{filter:var(--skin-emotion-filter,none)}
+.skin-paper-lantern .emotion-orb-label.paper-orb-label{margin:0;width:auto}
+.skin-paper-lantern .root-dots{top:76%}
+.skin-paper-lantern .root-dot{background:#b7927677;box-shadow:none}.skin-paper-lantern .root-dot.active{background:var(--paper-accent);box-shadow:0 0 9px #b66c4255}
+.skin-paper-lantern .home-stage[data-swipe=left] .paper-orb-wrap{animation:paper-swipe-left .3s ease-out both}
+.skin-paper-lantern .home-stage[data-swipe=right] .paper-orb-wrap{animation:paper-swipe-right .3s ease-out both}
+body.skin-paper-lantern[data-swipe-effect=none] .home-stage[data-swipe] .paper-orb-wrap{animation:none}
+body.skin-paper-lantern[data-swipe-effect=fade] .home-stage[data-swipe] .paper-orb-wrap{animation:paper-swipe-fade .3s ease-out both}
+@keyframes paper-swipe-left{from{opacity:.4;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes paper-swipe-right{from{opacity:.4;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes paper-swipe-fade{from{opacity:.25}to{opacity:1}}
+.skin-paper-lantern .header,.skin-paper-lantern .edit-header,.skin-paper-lantern .settings-header{background:transparent;backdrop-filter:none;color:var(--paper-ink)}
+.skin-paper-lantern .header,.skin-paper-lantern .edit-header,.skin-paper-lantern .settings-header{margin-left:-12px}
+.skin-paper-lantern .header .back,.skin-paper-lantern .edit-header .back,.skin-paper-lantern .settings-header .back,.skin-paper-lantern .edit-header strong,.skin-paper-lantern .settings-header h1,.skin-paper-lantern .header-center{color:var(--paper-ink)}
+.skin-paper-lantern .home-edit,.skin-paper-lantern .home-settings,.skin-paper-lantern .edit-button,.skin-paper-lantern .text-button,.skin-paper-lantern .back{color:var(--paper-accent-dark)}
+.skin-paper-lantern .state-name h1,.skin-paper-lantern .review-header h1,.skin-paper-lantern .review-stats h2,.skin-paper-lantern .review-history h2,.skin-paper-lantern .review-notes h2{color:var(--paper-accent-dark)}
+.skin-paper-lantern .state-content{padding-top:0}
+.skin-paper-lantern .reminder.paper-panel,.skin-paper-lantern .why-panel.paper-panel{background:var(--paper-surface);border:1px solid var(--paper-line);color:var(--paper-ink);box-shadow:0 12px 34px #73502c24;backdrop-filter:blur(10px)}
+.skin-paper-lantern .reminder .words{color:var(--paper-ink);font-family:"Noto Sans SC","Microsoft YaHei",sans-serif}
+.skin-paper-lantern .why-panel h2.paper-panel-title{color:var(--paper-accent-dark);font:500 18px/1.5 Georgia,"Noto Serif SC",serif}
+.skin-paper-lantern .why-question{display:block;max-width:100%;width:max-content;margin:0 0 16px;color:var(--paper-ink);font-size:18px}
+.skin-paper-lantern #why-form.paper-input-row{display:flex;flex-direction:row;align-items:flex-end;gap:8px;padding:8px;background:var(--paper-surface-strong);border:1px solid var(--paper-line)}
+.skin-paper-lantern #why-input.paper-input{width:auto;flex:1;min-height:56px;max-height:160px;border:0;background:transparent;color:var(--paper-ink);font:16px/1.5 "Noto Sans SC",sans-serif;padding:10px 8px}
+.skin-paper-lantern #why-form .paper-button{align-self:flex-end;min-width:70px;min-height:44px;font:600 14px/1.3 "Noto Sans SC",sans-serif}
+.skin-paper-lantern .warning,.skin-paper-lantern .searchbar,.skin-paper-lantern .result,.skin-paper-lantern .empty,.skin-paper-lantern .tree-editor,.skin-paper-lantern .tree-edit-row,.skin-paper-lantern .settings-group,.skin-paper-lantern .backup-card,.skin-paper-lantern .dialog,.skin-paper-lantern .more-fields,.skin-paper-lantern .concept-name,.skin-paper-lantern .concept-reminder,.skin-paper-lantern .field,.skin-paper-lantern .concept-option,.skin-paper-lantern .note-input,.skin-paper-lantern .draft-card{background:var(--paper-surface);border:1px solid var(--paper-line);color:var(--paper-ink);box-shadow:0 8px 24px #73502c1f;backdrop-filter:blur(10px)}
+.skin-paper-lantern .searchbar input,.skin-paper-lantern .concept-name,.skin-paper-lantern .concept-reminder,.skin-paper-lantern .field,.skin-paper-lantern .note-input{color:var(--paper-ink)}
+.skin-paper-lantern input::placeholder,.skin-paper-lantern textarea::placeholder{color:var(--paper-muted)}
+.skin-paper-lantern .search-icon,.skin-paper-lantern .result strong,.skin-paper-lantern .tree-name,.skin-paper-lantern .concept-label,.skin-paper-lantern .more-fields summary,.skin-paper-lantern .settings-group h2,.skin-paper-lantern .settings-row,.skin-paper-lantern .settings-link,.skin-paper-lantern .settings-static,.skin-paper-lantern .backup-card h3,.skin-paper-lantern .review-section-title h2{color:var(--paper-ink)}
+.skin-paper-lantern .scope-note,.skin-paper-lantern .skin-description,.skin-paper-lantern .skin-status,.skin-paper-lantern .skin-control,.skin-paper-lantern .settings-row small,.skin-paper-lantern .settings-link small,.skin-paper-lantern .settings-footnote,.skin-paper-lantern .backup-card p,.skin-paper-lantern .quiet,.skin-paper-lantern .draft-state,.skin-paper-lantern .review-empty,.skin-paper-lantern .result-path,.skin-paper-lantern .search-meta{color:var(--paper-muted)}
+.skin-paper-lantern .settings-row,.skin-paper-lantern .settings-link,.skin-paper-lantern .settings-static,.skin-paper-lantern .stat-row,.skin-paper-lantern .session-row{border-color:var(--paper-line)}
+.skin-paper-lantern .settings-row select,.skin-paper-lantern .preference-card select,.skin-paper-lantern .skin-control input[type=color],.skin-paper-lantern .text-preview{background:#fff9e9;color:var(--paper-ink);border:1px solid var(--paper-line)}
+.skin-paper-lantern .skin-control input[type=range]{accent-color:var(--paper-accent)}
+.skin-paper-lantern .skin-mode button.active{background:#f1dfc3;color:var(--paper-accent-dark);border-color:var(--paper-accent)}
+.skin-paper-lantern .primary,.skin-paper-lantern .secondary,.skin-paper-lantern .note-save,.skin-paper-lantern .clear-search,.skin-paper-lantern .move{background:var(--paper-accent);color:#fffaf0;border:1px solid var(--paper-accent-dark);box-shadow:none}
+.skin-paper-lantern .quiet-button,.skin-paper-lantern .skin-clear,.skin-paper-lantern .tool-row,.skin-paper-lantern .add-note{background:#fff9e9cc;color:var(--paper-accent-dark);border-color:var(--paper-line)}
+.skin-paper-lantern .stat-track{background:#b7927640}.skin-paper-lantern .stat-track i{background:linear-gradient(90deg,var(--paper-accent),#e7ac77)}
+.skin-paper-lantern .note-card{background:#fff3d5;color:var(--paper-ink);box-shadow:0 8px 25px #73502c26}.skin-paper-lantern .note-card:nth-child(2n){background:#f3dfcf}
+.skin-paper-lantern .editor-footer{background:#f7ecd6e8;color:var(--paper-muted)}
+.skin-paper-lantern .overlay{background:#43372f88}
+.skin-paper-lantern .dialog h3{color:var(--paper-accent-dark)}.skin-paper-lantern .dialog p{color:var(--paper-muted)}
+.skin-paper-lantern .danger,.skin-paper-lantern .settings-danger strong{color:#9b493d}
+.skin-paper-lantern #toast{background:#fff9e9;color:var(--paper-ink);border-color:var(--paper-line)}
+@media(prefers-reduced-motion:reduce){.skin-paper-lantern .home-stage[data-swipe] .paper-orb-wrap{animation:none}}

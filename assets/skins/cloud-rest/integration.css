@@ -1,0 +1,63 @@
+/* Map the Cloud Rest visual skin onto the current app structure. */
+body.skin-cloud-rest{
+  --bg:#e7f0ee;--paper:#f2f7f4e8;--ink:#304a50;--muted:#657d82;
+  --green:#668d98;--soft:#e1eeeb;--line:#678e9440;--lime:#f7faf9;
+  --shadow:0 12px 34px #6084891c;
+  background:linear-gradient(180deg,#f3f6ef 0%,#eaf3f1 56%,#dfeced 100%);
+  color:var(--cloud-ink);
+}
+body.skin-cloud-rest.editor-view,body.skin-cloud-rest[data-page=review]{background:linear-gradient(180deg,#f3f6ef 0%,#eaf3f1 56%,#dfeced 100%)}
+.skin-cloud-rest .shell{background:transparent;color:var(--cloud-ink)}
+.skin-cloud-rest .home-header.cloud-header{position:absolute;top:0;left:0;right:0;z-index:5;color:var(--cloud-ink)}
+.skin-cloud-rest .home-brand.cloud-brand,.skin-cloud-rest .home-edit,.skin-cloud-rest .home-settings{color:var(--cloud-ink);text-shadow:0 1px 8px #f2f7f4cc}
+.skin-cloud-rest .cloud-header .cloud-brand,.skin-cloud-rest .cloud-header .cloud-text-button{font:500 16px/1.4 Georgia,"Noto Serif SC",serif;letter-spacing:.04em}
+.skin-cloud-rest .home-stage.cloud-home{position:absolute;inset:0;min-height:100dvh;padding:70px 20px 95px;display:grid;place-items:center;touch-action:pan-y}
+.skin-cloud-rest .cloud-orb-wrap{translate:0 -5vh}
+.skin-cloud-rest .emotion-orb.cloud-orb{filter:var(--skin-emotion-filter,none)}
+.skin-cloud-rest .emotion-orb-label.cloud-orb-label{margin:0;width:auto}
+.skin-cloud-rest .root-dots{top:76%}
+.skin-cloud-rest .root-dot{width:7px;height:3px;border-radius:2px;background:#81a4aa77;box-shadow:none}.skin-cloud-rest .root-dot.active{width:16px;background:var(--cloud-accent);box-shadow:none}
+.skin-cloud-rest .home-stage[data-swipe=left] .cloud-orb-wrap{animation:cloud-swipe-left .3s ease-out both}
+.skin-cloud-rest .home-stage[data-swipe=right] .cloud-orb-wrap{animation:cloud-swipe-right .3s ease-out both}
+body.skin-cloud-rest[data-swipe-effect=none] .home-stage[data-swipe] .cloud-orb-wrap{animation:none}
+body.skin-cloud-rest[data-swipe-effect=fade] .home-stage[data-swipe] .cloud-orb-wrap{animation:cloud-swipe-fade .3s ease-out both}
+@keyframes cloud-swipe-left{from{opacity:.4;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes cloud-swipe-right{from{opacity:.4;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes cloud-swipe-fade{from{opacity:.25}to{opacity:1}}
+.skin-cloud-rest .header,.skin-cloud-rest .edit-header,.skin-cloud-rest .settings-header{background:transparent;backdrop-filter:none;color:var(--cloud-ink)}
+.skin-cloud-rest .header,.skin-cloud-rest .edit-header,.skin-cloud-rest .settings-header{margin-left:-12px}
+.skin-cloud-rest .header .back,.skin-cloud-rest .edit-header .back,.skin-cloud-rest .settings-header .back,.skin-cloud-rest .edit-header strong,.skin-cloud-rest .settings-header h1,.skin-cloud-rest .header-center{color:var(--cloud-ink)}
+.skin-cloud-rest .home-edit,.skin-cloud-rest .home-settings,.skin-cloud-rest .edit-button,.skin-cloud-rest .text-button,.skin-cloud-rest .back{color:var(--cloud-accent-dark)}
+.skin-cloud-rest .state-name h1,.skin-cloud-rest .review-header h1,.skin-cloud-rest .review-stats h2,.skin-cloud-rest .review-history h2,.skin-cloud-rest .review-notes h2{color:var(--cloud-accent-dark)}
+.skin-cloud-rest .state-content{padding-top:0}
+.skin-cloud-rest .reminder.cloud-panel,.skin-cloud-rest .why-panel.cloud-panel{background:var(--cloud-surface);border:1px solid var(--cloud-line);color:var(--cloud-ink);box-shadow:0 12px 34px #6084891c;backdrop-filter:blur(10px)}
+.skin-cloud-rest .reminder .words{color:var(--cloud-ink);font-family:"Noto Sans SC","Microsoft YaHei",sans-serif}
+.skin-cloud-rest .why-panel h2.cloud-panel-title{color:var(--cloud-accent-dark);font:500 18px/1.5 Georgia,"Noto Serif SC",serif}
+.skin-cloud-rest .why-question{display:block;max-width:100%;width:max-content;margin:0 0 16px;color:var(--cloud-ink);font-size:18px}
+.skin-cloud-rest #why-form.cloud-input-row{display:flex;flex-direction:row;align-items:flex-end;gap:8px;padding:8px;background:var(--cloud-surface-strong);border:1px solid var(--cloud-line)}
+.skin-cloud-rest #why-input.cloud-input{width:auto;flex:1;min-height:56px;max-height:160px;border:0;background:transparent;color:var(--cloud-ink);font:16px/1.5 "Noto Sans SC",sans-serif;padding:10px 8px}
+.skin-cloud-rest #why-form .cloud-button{align-self:flex-end;min-width:70px;min-height:44px;font:600 14px/1.3 "Noto Sans SC",sans-serif}
+.skin-cloud-rest .warning,.skin-cloud-rest .searchbar,.skin-cloud-rest .result,.skin-cloud-rest .empty,.skin-cloud-rest .tree-editor,.skin-cloud-rest .tree-edit-row,.skin-cloud-rest .settings-group,.skin-cloud-rest .backup-card,.skin-cloud-rest .dialog,.skin-cloud-rest .more-fields,.skin-cloud-rest .concept-name,.skin-cloud-rest .concept-reminder,.skin-cloud-rest .field,.skin-cloud-rest .concept-option,.skin-cloud-rest .note-input,.skin-cloud-rest .draft-card{background:var(--cloud-surface);border:1px solid var(--cloud-line);color:var(--cloud-ink);box-shadow:0 5px 16px #60848910;backdrop-filter:blur(10px)}
+.skin-cloud-rest .settings-group{padding:15px 16px 10px;border-radius:12px;margin-bottom:18px}
+.skin-cloud-rest .settings-row,.skin-cloud-rest .settings-link,.skin-cloud-rest .settings-static{background:transparent;box-shadow:none}
+.skin-cloud-rest .settings-group>:last-child{border-bottom:0}
+.skin-cloud-rest .searchbar input,.skin-cloud-rest .concept-name,.skin-cloud-rest .concept-reminder,.skin-cloud-rest .field,.skin-cloud-rest .note-input{color:var(--cloud-ink)}
+.skin-cloud-rest input::placeholder,.skin-cloud-rest textarea::placeholder{color:var(--cloud-muted)}
+.skin-cloud-rest .search-icon,.skin-cloud-rest .result strong,.skin-cloud-rest .tree-name,.skin-cloud-rest .concept-label,.skin-cloud-rest .more-fields summary,.skin-cloud-rest .settings-group h2,.skin-cloud-rest .settings-row,.skin-cloud-rest .settings-link,.skin-cloud-rest .settings-static,.skin-cloud-rest .backup-card h3,.skin-cloud-rest .review-section-title h2{color:var(--cloud-ink)}
+.skin-cloud-rest .scope-note,.skin-cloud-rest .skin-description,.skin-cloud-rest .skin-status,.skin-cloud-rest .skin-control,.skin-cloud-rest .settings-row small,.skin-cloud-rest .settings-link small,.skin-cloud-rest .settings-footnote,.skin-cloud-rest .backup-card p,.skin-cloud-rest .quiet,.skin-cloud-rest .draft-state,.skin-cloud-rest .review-empty,.skin-cloud-rest .result-path,.skin-cloud-rest .search-meta{color:var(--cloud-muted)}
+.skin-cloud-rest .settings-row,.skin-cloud-rest .settings-link,.skin-cloud-rest .settings-static,.skin-cloud-rest .stat-row,.skin-cloud-rest .session-row{border-color:var(--cloud-line)}
+.skin-cloud-rest .settings-row select,.skin-cloud-rest .preference-card select,.skin-cloud-rest .skin-control input[type=color],.skin-cloud-rest .text-preview{background:#f2f7f4;color:var(--cloud-ink);border:1px solid var(--cloud-line)}
+.skin-cloud-rest .skin-control input[type=range]{accent-color:var(--cloud-accent)}
+.skin-cloud-rest .skin-mode button.active{background:#e1eeeb;color:var(--cloud-accent-dark);border-color:var(--cloud-accent)}
+.skin-cloud-rest .primary,.skin-cloud-rest .secondary,.skin-cloud-rest .note-save,.skin-cloud-rest .clear-search,.skin-cloud-rest .move{background:var(--cloud-accent);color:#f7faf9;border:1px solid var(--cloud-accent-dark);box-shadow:none}
+.skin-cloud-rest .quiet-button,.skin-cloud-rest .skin-clear,.skin-cloud-rest .tool-row,.skin-cloud-rest .add-note{background:#f2f7f4cc;color:var(--cloud-accent-dark);border-color:var(--cloud-line)}
+.skin-cloud-rest .stat-track{background:#81a4aa40}.skin-cloud-rest .stat-track i{background:linear-gradient(90deg,var(--cloud-accent),#b9d7d9)}
+.skin-cloud-rest .note-card{background:#e8f1f1;color:var(--cloud-ink);box-shadow:0 7px 20px #60848918}.skin-cloud-rest .note-card:nth-child(2n){background:#dce9eb}
+.skin-cloud-rest .editor-footer{background:#e7f0eee8;color:var(--cloud-muted)}
+.skin-cloud-rest .overlay{background:#304a5088}
+.skin-cloud-rest .dialog h3{color:var(--cloud-accent-dark)}.skin-cloud-rest .dialog p{color:var(--cloud-muted)}
+.skin-cloud-rest .danger,.skin-cloud-rest .settings-danger strong{color:#9b493d}
+.skin-cloud-rest #toast{background:#f2f7f4;color:var(--cloud-ink);border-color:var(--cloud-line)}
+@media(prefers-reduced-motion:reduce){.skin-cloud-rest .home-stage[data-swipe] .cloud-orb-wrap{animation:none}}
+
+

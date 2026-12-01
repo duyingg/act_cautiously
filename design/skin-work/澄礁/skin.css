@@ -1,0 +1,68 @@
+/* 澄礁：透光浅海、贝中珍珠与轻柔水下控件。 */
+.skin-clear-reef{
+  --reef-ink:#214b54;--reef-muted:#496e70;--reef-line:rgba(64,119,126,.29);
+  --reef-surface:rgba(248,255,249,.82);--reef-surface-strong:rgba(250,255,249,.93);
+  --reef-accent:#317c86;--reef-accent-dark:#1f606c;--reef-accent-soft:#def3ed;
+  --reef-pearl-light:rgba(255,248,224,.55);
+  position:relative;isolation:isolate;min-height:100dvh;color:var(--reef-ink);color-scheme:light;
+  background:#8ed4d7 url("./assets/sunlit-reef.png") center center/cover no-repeat;
+  font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+}
+.skin-clear-reef[data-emotion=coral]{--reef-accent:#a86463;--reef-accent-dark:#855154;--reef-accent-soft:#fae7df;--reef-pearl-light:rgba(255,225,206,.56)}
+.skin-clear-reef[data-emotion=lagoon]{--reef-accent:#287ca0;--reef-accent-dark:#1e617b;--reef-accent-soft:#ddf0f9;--reef-pearl-light:rgba(219,246,255,.58)}
+.skin-clear-reef[data-emotion=sand]{--reef-accent:#8a744d;--reef-accent-dark:#705b3c;--reef-accent-soft:#f5edd3;--reef-pearl-light:rgba(255,241,203,.57)}
+.skin-clear-reef[data-emotion=lilac]{--reef-accent:#777a9a;--reef-accent-dark:#5c6181;--reef-accent-soft:#e9e9f5;--reef-pearl-light:rgba(238,232,255,.58)}
+.skin-clear-reef .reef-veil{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(219,250,248,.14),rgba(208,244,241,.04) 45%,rgba(222,249,232,.17))}
+.skin-clear-reef :focus-visible{outline:2px solid var(--reef-accent-dark);outline-offset:4px}
+.skin-clear-reef .reef-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:max(24px,env(safe-area-inset-top)) 25px 0}
+.skin-clear-reef .reef-brand{color:#174852;font:500 19px/1.4 Georgia,"Noto Serif SC",serif;letter-spacing:.17em;text-shadow:0 1px 9px rgba(236,255,248,.9)}
+.skin-clear-reef .reef-text-button{min-width:44px;min-height:44px;padding:9px 3px;border:0;background:transparent;color:var(--reef-ink);font:500 14px/1.4 "Noto Sans SC",sans-serif;cursor:pointer}
+.skin-clear-reef .reef-text-button:hover{color:var(--reef-accent-dark)}
+.skin-clear-reef .reef-home{position:relative;display:grid;place-items:center;min-height:min(760px,calc(100dvh - 77px));padding:28px 20px 112px}
+.skin-clear-reef .reef-orb-wrap{position:relative;display:grid;place-items:center;width:clamp(270px,82vw,370px);aspect-ratio:1}
+.skin-clear-reef .reef-orb-wrap::after{content:"";position:absolute;z-index:-1;left:23%;right:23%;bottom:0;height:20px;border-radius:50%;background:rgba(23,102,115,.23);filter:blur(17px)}
+.skin-clear-reef .reef-orb{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;height:100%;padding:21%;border:0;border-radius:50%;background:transparent;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;animation:reef-sway 8.4s ease-in-out infinite}
+.skin-clear-reef .reef-orb-art{position:absolute;inset:0;z-index:0;background:url("./assets/pearl-shell.png") center/contain no-repeat;transform:translate(var(--reef-art-x,0%),var(--reef-art-y,0%)) rotate(var(--reef-art-angle,0deg)) scale(var(--reef-art-scale,1));filter:drop-shadow(0 17px 16px rgba(35,92,100,.22));pointer-events:none}
+.skin-clear-reef .reef-pearl-glow{position:absolute;z-index:1;left:var(--pearl-glow-x,50%);top:var(--pearl-glow-y,58%);width:38%;height:38%;border-radius:var(--pearl-glow-shape,50%);background:radial-gradient(circle,var(--reef-pearl-light),transparent 72%);transform:translate(-50%,-50%);filter:blur(8px);mix-blend-mode:screen;animation:reef-caustic 8.4s ease-in-out infinite;pointer-events:none}
+.skin-clear-reef .reef-orb-label{position:relative;z-index:2;max-width:45%;margin-top:14%;padding:7px;color:#305466;font:500 clamp(23px,6.8vw,32px)/1.35 Georgia,"Noto Serif SC",serif;letter-spacing:.08em;text-shadow:0 1px 6px rgba(255,255,255,.95),0 0 13px rgba(255,255,255,.85);overflow-wrap:anywhere}
+.skin-clear-reef .reef-orb:hover .reef-orb-art{filter:brightness(1.04) drop-shadow(0 19px 19px rgba(35,92,100,.25))}
+.skin-clear-reef .reef-orb.is-floating-away{opacity:0;animation:none;transition:opacity .16s ease}
+.skin-clear-reef .reef-caption{position:absolute;left:0;right:0;bottom:92px;text-align:center;color:#285d65;font-size:12px;letter-spacing:.15em;text-shadow:0 1px 8px rgba(237,255,250,.95)}
+@keyframes reef-sway{0%,100%{transform:translateY(3px) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+@keyframes reef-caustic{0%,100%{opacity:.28;scale:.96}50%{opacity:.68;scale:1.05}}
+
+/* 八个固定贝珠外观，仅调整原图取向与珠光；不改变待机和点击运动。 */
+.skin-clear-reef[data-orb-variant=angry]{--reef-art-angle:-8deg;--reef-art-scale:1.035;--reef-art-x:1%;--reef-art-y:-1%;--pearl-glow-x:47%;--pearl-glow-shape:46% 54% 48% 52%}
+.skin-clear-reef[data-orb-variant=anxious]{--reef-art-angle:5deg;--reef-art-scale:.99;--reef-art-x:-1%;--reef-art-y:1%;--pearl-glow-x:53%;--pearl-glow-shape:53% 47% 54% 46%}
+.skin-clear-reef[data-orb-variant=excited]{--reef-art-angle:9deg;--reef-art-scale:1.05;--reef-art-y:-2%;--pearl-glow-y:55%;--pearl-glow-shape:48% 52% 45% 55%}
+.skin-clear-reef[data-orb-variant=tired]{--reef-art-angle:-3deg;--reef-art-scale:.975;--reef-art-y:2%;--pearl-glow-y:61%;--pearl-glow-shape:54% 46% 53% 47%}
+.skin-clear-reef[data-orb-variant=irritable]{--reef-art-angle:-10deg;--reef-art-scale:1.02;--reef-art-x:2%;--pearl-glow-x:46%;--pearl-glow-shape:45% 55% 47% 53%}
+.skin-clear-reef[data-orb-variant=afraid]{--reef-art-angle:8deg;--reef-art-scale:.98;--reef-art-x:-2%;--pearl-glow-x:54%;--pearl-glow-shape:55% 45% 52% 48%}
+.skin-clear-reef[data-orb-variant=low]{--reef-art-angle:1deg;--reef-art-scale:.96;--reef-art-y:2%;--pearl-glow-y:61%;--pearl-glow-shape:56% 44% 55% 45%}
+.skin-clear-reef[data-orb-variant=downfall]{--reef-art-angle:-7deg;--reef-art-scale:.965;--reef-art-x:-1%;--reef-art-y:2%;--pearl-glow-y:62%;--pearl-glow-shape:47% 53% 56% 44%}
+
+/* 点击：贝珠轻盈淡出，珠心涟漪展开、气泡统一向水面上浮。 */
+.reef-burst-layer{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none}
+.reef-burst-shell{position:absolute;left:var(--burst-x);top:var(--burst-y);width:var(--burst-size);height:var(--burst-size);background:url("./assets/pearl-shell.png") center/contain no-repeat;animation:reef-shell-away .74s ease-out both}
+.reef-burst-ring{position:absolute;left:var(--burst-x);top:var(--pearl-y);width:var(--pearl-size);height:var(--pearl-size);border:2px solid rgba(245,255,247,.9);border-radius:50%;box-shadow:0 0 16px rgba(226,255,249,.75);animation:reef-ring-out .72s ease-out both}
+.reef-burst-bubble{position:absolute;left:calc(var(--burst-x) + var(--bubble-start-x));top:calc(var(--pearl-y) + var(--bubble-start-y));width:var(--bubble-size);height:var(--bubble-size);border:1px solid rgba(250,255,255,.91);border-radius:50%;background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.83),rgba(209,246,248,.23) 45%,transparent 70%);box-shadow:0 0 7px rgba(238,255,255,.66);animation:reef-bubble-rise .9s ease-out both;animation-delay:var(--bubble-delay)}
+@keyframes reef-shell-away{0%{opacity:1;transform:translate(calc(-50% + var(--reef-art-x,0%)),calc(-50% + var(--reef-art-y,0%))) rotate(var(--reef-art-angle,0deg)) scale(var(--reef-art-scale,1));filter:blur(0)}40%{opacity:.95}100%{opacity:0;transform:translate(-50%,calc(-50% - 28px)) rotate(3deg) scale(1.07);filter:blur(12px)}}
+@keyframes reef-ring-out{0%{opacity:.75;transform:translate(-50%,-50%) scale(.58)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.3)}}
+@keyframes reef-bubble-rise{0%{opacity:0;transform:translate(-50%,0) scale(.5)}24%{opacity:.95}100%{opacity:0;transform:translate(calc(-50% + var(--bubble-drift-x)),var(--bubble-rise-y)) scale(.7)}}
+
+/* 可选聊天、输入与按钮变色。 */
+.skin-clear-reef .reef-panel{padding:20px;border:1px solid var(--reef-line);border-radius:22px;background:var(--reef-surface);box-shadow:0 14px 32px rgba(23,94,102,.17);backdrop-filter:blur(13px)}
+.skin-clear-reef .reef-panel-title{margin:0 0 15px;color:var(--reef-accent-dark);font:500 18px/1.5 Georgia,"Noto Serif SC",serif;letter-spacing:.03em}
+.skin-clear-reef .reef-chat{display:flex;flex-direction:column;gap:12px}
+.skin-clear-reef .reef-bubble{max-width:88%;padding:12px 15px;border:1px solid var(--reef-line);border-radius:16px;line-height:1.65;overflow-wrap:anywhere}
+.skin-clear-reef .reef-bubble--assistant{align-self:flex-start;border-bottom-left-radius:5px;background:rgba(252,255,250,.94);color:var(--reef-ink)}
+.skin-clear-reef .reef-bubble--user{align-self:flex-end;border-bottom-right-radius:5px;background:color-mix(in srgb,var(--reef-accent-soft) 75%,white);color:#264c55}
+.skin-clear-reef .reef-input-row{display:flex;align-items:flex-end;gap:9px;padding:8px;border:1px solid var(--reef-line);border-radius:16px;background:var(--reef-surface-strong)}
+.skin-clear-reef .reef-input{flex:1;min-width:0;min-height:44px;max-height:160px;resize:vertical;padding:10px;border:0;background:transparent;color:var(--reef-ink);font:16px/1.5 "Noto Sans SC",sans-serif}
+.skin-clear-reef .reef-input::placeholder{color:var(--reef-muted)}
+.skin-clear-reef .reef-button{min-height:44px;padding:10px 17px;border:1px solid var(--reef-accent-dark);border-radius:11px;background:var(--reef-accent);color:#f9fffb;font:600 14px/1.3 "Noto Sans SC",sans-serif;cursor:pointer}
+.skin-clear-reef .reef-button:hover{filter:brightness(.94)}
+.skin-clear-reef .reef-button:disabled{opacity:.5;cursor:not-allowed}
+.skin-clear-reef .reef-button--quiet{background:rgba(251,255,250,.82);color:var(--reef-accent-dark);border-color:var(--reef-line)}
+@media(max-width:360px){.skin-clear-reef .reef-header{padding-inline:18px}.skin-clear-reef .reef-bubble{max-width:94%}}
+@media(prefers-reduced-motion:reduce){.skin-clear-reef .reef-orb,.skin-clear-reef .reef-pearl-glow{animation:none!important}.reef-burst-layer{display:none!important}}

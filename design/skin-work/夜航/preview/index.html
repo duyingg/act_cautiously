@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>夜航 · 皮肤预览</title>
+  <link rel="stylesheet" href="../skin.css">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#071525}.skin-night-voyage{max-width:480px;min-height:100dvh;margin:auto;box-shadow:0 0 0 1px #2d5063}
+    .preview-toggle{position:fixed;z-index:10;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:5px;padding:5px;background:#071b30e8;border:1px solid #6b9b9a66;border-radius:999px;backdrop-filter:blur(12px)}
+    .preview-toggle button{min-width:78px;padding:9px 12px;border:0;border-radius:999px;background:transparent;color:#b5cad3;cursor:pointer}.preview-toggle button[aria-current=true]{background:#2a626e;color:#fff}
+    .preview-chat{padding:26px 22px 90px;display:none}.preview-chat .night-panel{padding:20px;margin:22px 0 16px}.preview-chat .night-chat{min-height:230px}.preview-home[hidden],.preview-chat[hidden]{display:none}
+    .preview-chat:not([hidden]){display:block}.preview-color{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}.preview-color button{border:1px solid #a4d6d666;border-radius:999px;background:#16334a;color:#dfefed;padding:8px 13px;cursor:pointer}
+    .preview-note{color:#a7bbc5;font-size:12px;line-height:1.6;margin:18px 2px}.night-button{white-space:nowrap}
+    .variant-picker{position:fixed;z-index:10;left:50%;bottom:78px;transform:translateX(-50%);width:min(350px,calc(100vw - 24px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;border:1px solid #6b9b9a66;border-radius:17px;background:#071b30e8;backdrop-filter:blur(12px)}
+    .variant-picker button{min-height:37px;border:0;border-radius:9px;background:transparent;color:#d1e5e8;cursor:pointer}.variant-picker button[aria-pressed=true]{background:#2a626e;color:#fff}
+    body.show-chat .variant-picker{display:none}.night-home-caption{bottom:185px!important}
+  </style>
+</head>
+<body>
+<main class="skin-night-voyage" data-emotion="calm" data-orb-variant="angry" id="skin">
+  <div class="night-scrim" aria-hidden="true"></div>
+  <section class="preview-home" id="home">
+    <header class="night-header"><span class="night-brand">慎行</span><button class="night-text-button" type="button" id="edit">编辑</button></header>
+    <div class="night-home"><div class="night-orb-wrap"><button class="night-orb" type="button" id="orb" aria-label="进入生气"><span class="night-orb-art" aria-hidden="true"></span><span class="night-orb-tide" aria-hidden="true"></span><span class="night-orb-label">生气</span></button></div><div class="night-home-caption">切换 8 种潮纹，再轻触情绪球</div></div>
+  </section>
+  <section class="preview-chat" id="chat" hidden>
+    <header class="night-header" style="padding:0"><button class="night-text-button" type="button" id="back" aria-label="返回">‹ 返回</button><span class="night-brand">生气</span><span style="width:55px"></span></header>
+    <div class="night-panel"><h2 class="night-panel-title">写给此刻的自己</h2><div class="night-chat" id="messages"><div class="night-bubble night-bubble--assistant">夜色很深，也可以先让呼吸慢下来。你现在最想对自己说什么？</div><div class="night-bubble night-bubble--user">我想给自己一点时间。</div></div></div>
+    <form class="night-input-row" id="form"><textarea class="night-input" id="input" rows="1" placeholder="写下这一刻…" aria-label="输入消息"></textarea><button class="night-button" type="submit">发送</button></form>
+    <div class="preview-color" aria-label="情绪色组"><button type="button" data-color="calm">平静</button><button type="button" data-color="warm">暖色</button><button type="button" data-color="low">低落</button><button type="button" data-color="bright">明亮</button><button type="button" data-color="violet">思念</button></div>
+    <p class="preview-note">此页是皮肤演示，不连接真实聊天或用户数据。点首页情绪球可观看破碎转场。</p>
+  </section>
+</main>
+<nav class="variant-picker" aria-label="情绪球造型"><button type="button" data-variant="angry" aria-pressed="true">生气</button><button type="button" data-variant="anxious" aria-pressed="false">焦虑</button><button type="button" data-variant="excited" aria-pressed="false">兴奋</button><button type="button" data-variant="tired" aria-pressed="false">疲惫</button><button type="button" data-variant="irritable" aria-pressed="false">烦躁</button><button type="button" data-variant="afraid" aria-pressed="false">害怕</button><button type="button" data-variant="low" aria-pressed="false">低落</button><button type="button" data-variant="downfall" aria-pressed="false">堕落</button></nav>
+<nav class="preview-toggle" aria-label="预览页面"><button type="button" data-page="home" aria-current="true">首页</button><button type="button" data-page="chat" aria-current="false">聊天控件</button></nav>
+<script src="../skin.js"></script>
+<script>
+  const skin=document.getElementById('skin'),home=document.getElementById('home'),chat=document.getElementById('chat'),orb=document.getElementById('orb');
+  function show(page){home.hidden=page!=='home';chat.hidden=page!=='chat';document.body.classList.toggle('show-chat',page==='chat');document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.page===page)));}
+  document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+  document.querySelectorAll('[data-variant]').forEach(b=>b.addEventListener('click',()=>{skin.dataset.orbVariant=b.dataset.variant;orb.querySelector('.night-orb-label').textContent=b.textContent;chat.querySelector('.night-brand').textContent=b.textContent;orb.setAttribute('aria-label','进入'+b.textContent);document.querySelectorAll('[data-variant]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
+  document.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>skin.dataset.emotion=b.dataset.color));
+  orb.addEventListener('click',()=>NightVoyageSkin.playBurst(orb,()=>show('chat')));
+  document.getElementById('back').addEventListener('click',()=>show('home'));
+  document.getElementById('edit').addEventListener('click',()=>show('chat'));
+  document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('input'),value=input.value.trim();if(!value)return;const bubble=document.createElement('div');bubble.className='night-bubble night-bubble--user';bubble.textContent=value;document.getElementById('messages').append(bubble);input.value='';});
+</script>
+</body>
+</html>

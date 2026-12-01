@@ -1,0 +1,57 @@
+/* 茶庭：竹影纸纹与俯视抹茶陶盏，整套界面保持低饱和绿色。 */
+.skin-tea-garden{
+  --tea-ink:#2e4438;--tea-muted:#617465;--tea-line:#6e846a4a;
+  --tea-surface:#f4f5e9df;--tea-surface-strong:#edf1e2ed;
+  --tea-accent:#4f7658;--tea-accent-soft:#d7e6d0;--tea-button-ink:#f9fbf3;
+  color:var(--tea-ink);color-scheme:light;font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+  background:#dfe9d7 url("./assets/tea-garden.png") center center / cover no-repeat;
+  min-height:100dvh;position:relative;isolation:isolate;
+}
+.skin-tea-garden[data-emotion=clay]{--tea-accent:#806d54;--tea-accent-soft:#e8ddc8}
+.skin-tea-garden[data-emotion=rain]{--tea-accent:#537c78;--tea-accent-soft:#d6e8e2}
+.skin-tea-garden[data-emotion=light]{--tea-accent:#7a8051;--tea-accent-soft:#e5e8c7}
+.skin-tea-garden[data-emotion=lilac]{--tea-accent:#77716f;--tea-accent-soft:#e6e1dc}
+.skin-tea-garden :focus-visible{outline:2px solid var(--tea-accent);outline-offset:4px}
+.skin-tea-garden .tea-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:max(25px,env(safe-area-inset-top)) 25px 0}
+.skin-tea-garden .tea-brand{color:var(--tea-ink);font:500 19px/1.4 Georgia,"Noto Serif SC",serif;letter-spacing:.1em}
+.skin-tea-garden .tea-text-button{min-width:44px;min-height:44px;padding:9px 3px;border:0;background:transparent;color:var(--tea-ink);font:500 15px/1.4 "Noto Sans SC",sans-serif;cursor:pointer}
+.skin-tea-garden .tea-home{display:grid;place-items:center;position:relative;min-height:min(760px,calc(100dvh - 77px));padding:30px 20px 105px}
+.skin-tea-garden .tea-orb-wrap{position:relative;display:grid;place-items:center;width:clamp(250px,78vw,344px);aspect-ratio:1}
+.skin-tea-garden .tea-orb-wrap::after{content:"";position:absolute;z-index:-1;left:22%;right:22%;bottom:4%;height:17px;border-radius:50%;background:#496f5050;filter:blur(14px)}
+.skin-tea-garden .tea-orb{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;height:100%;padding:21%;border:0;border-radius:50%;background:transparent;color:#f8f9e9;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;animation:tea-cup-breathe 8.5s ease-in-out infinite}
+.skin-tea-garden .tea-orb-art{position:absolute;inset:0;z-index:0;background:url("./assets/matcha-bowl.png") center / contain no-repeat;filter:drop-shadow(0 13px 16px #3d563a47);pointer-events:none}
+.skin-tea-garden .tea-orb-label{z-index:2;position:relative;max-width:68%;padding:7px 10px;overflow-wrap:anywhere;color:#fffef2;font:500 clamp(24px,7vw,33px)/1.35 Georgia,"Noto Serif SC",serif;letter-spacing:.08em;text-shadow:0 2px 7px #273b22,0 0 12px #273b22}
+.skin-tea-garden .tea-steam{position:absolute;z-index:1;top:-18px;left:44%;width:44px;height:46px;pointer-events:none;opacity:.28;animation:tea-steam-rise 6.5s ease-in-out infinite}
+.skin-tea-garden .tea-steam::before,.skin-tea-garden .tea-steam::after{content:"";position:absolute;width:13px;height:35px;border-left:2px solid #e9eee1;border-radius:50%;transform:rotate(13deg)}
+.skin-tea-garden .tea-steam::after{left:22px;top:7px;transform:rotate(-14deg)}
+.skin-tea-garden .tea-orb.is-breaking{opacity:0;animation:none;transition:opacity .14s ease}
+@keyframes tea-cup-breathe{0%,100%{transform:translateY(2px) scale(.995)}50%{transform:translateY(-3px) scale(1.012)}}
+@keyframes tea-steam-rise{0%,100%{opacity:.11;transform:translateY(6px)}45%{opacity:.35;transform:translateY(-5px)}}
+.skin-tea-garden .tea-caption{position:absolute;bottom:95px;left:0;right:0;text-align:center;color:var(--tea-muted);font-size:12px;letter-spacing:.1em}
+.skin-tea-garden .tea-panel{padding:20px;border:1px solid var(--tea-line);border-radius:20px;background:var(--tea-surface);box-shadow:0 11px 27px #4d664224;backdrop-filter:blur(9px)}
+.skin-tea-garden .tea-panel-title{margin:0 0 15px;color:var(--tea-accent);font:500 18px/1.5 Georgia,"Noto Serif SC",serif}
+.skin-tea-garden .tea-bubble{max-width:88%;padding:12px 15px;border:1px solid var(--tea-line);border-radius:15px 15px 15px 5px;background:#fbfcf2e9;color:var(--tea-ink);line-height:1.6}
+.skin-tea-garden .tea-input-row{display:flex;align-items:flex-end;gap:8px;padding:8px;border:1px solid var(--tea-line);border-radius:15px;background:var(--tea-surface-strong)}
+.skin-tea-garden .tea-input{flex:1;min-width:0;min-height:44px;max-height:160px;padding:10px 9px;resize:vertical;border:0;background:transparent;color:var(--tea-ink);font:16px/1.5 "Noto Sans SC",sans-serif}
+.skin-tea-garden .tea-input::placeholder{color:var(--tea-muted)}
+.skin-tea-garden .tea-button{min-height:44px;padding:10px 17px;border:1px solid var(--tea-accent);border-radius:11px;background:var(--tea-accent);color:var(--tea-button-ink);font:600 14px/1.3 "Noto Sans SC",sans-serif;cursor:pointer}
+.skin-tea-garden .tea-button:disabled{opacity:.5;cursor:not-allowed}
+.tea-burst-layer{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none}
+@media(max-width:360px){.skin-tea-garden .tea-header{padding-inline:18px}.skin-tea-garden .tea-bubble{max-width:94%}}
+@media(prefers-reduced-motion:reduce){.skin-tea-garden .tea-orb,.skin-tea-garden .tea-steam{animation:none!important}.tea-burst-layer{display:none!important}}
+
+/* 保持陶盏完整，只改变茶面原图的叶纹朝向与取景。 */
+.skin-tea-garden .tea-orb-art { transform:translate(var(--tea-x,0%),var(--tea-y,0%)) rotate(var(--tea-angle,0deg)) scale(var(--tea-scale,1)); }
+.skin-tea-garden[data-orb-variant=angry] { --tea-angle:-13deg;--tea-scale:1.035;--tea-x:1%;--tea-y:-1%; }
+.skin-tea-garden[data-orb-variant=anxious] { --tea-angle:8deg;--tea-scale:.985;--tea-x:-1%;--tea-y:1%; }
+.skin-tea-garden[data-orb-variant=excited] { --tea-angle:19deg;--tea-scale:1.04;--tea-y:-1%; }
+.skin-tea-garden[data-orb-variant=tired] { --tea-angle:-5deg;--tea-scale:.975;--tea-y:1%; }
+.skin-tea-garden[data-orb-variant=irritable] { --tea-angle:-20deg;--tea-scale:1.015;--tea-x:1%; }
+.skin-tea-garden[data-orb-variant=afraid] { --tea-angle:13deg;--tea-scale:.98;--tea-x:-1%; }
+.skin-tea-garden[data-orb-variant=low] { --tea-angle:2deg;--tea-scale:.965;--tea-y:1%; }
+.skin-tea-garden[data-orb-variant=downfall] { --tea-angle:-18deg;--tea-scale:.97;--tea-x:-1%;--tea-y:1%; }
+
+/* 茶庭统一用茶香上升、杯影渐隐的转场。 */
+.tea-burst-vapor { position:absolute;left:var(--burst-x);top:var(--burst-y);width:var(--burst-size);height:var(--burst-size);background:url("./assets/matcha-bowl.png") center/contain no-repeat;animation:tea-vapor-away .84s ease-out both; }
+@keyframes tea-vapor-away { 0%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)}35%{opacity:.9;transform:translate(-50%,-55%) scale(1.02);filter:blur(2px)}100%{opacity:0;transform:translate(-50%,-80%) scale(1.12);filter:blur(20px)} }
+

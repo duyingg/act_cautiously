@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>澄礁 · 海洋皮肤预览</title><link rel="stylesheet" href="../skin.css">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#8ed4d7}.skin-clear-reef{max-width:480px;margin:auto;min-height:100dvh}
+    .preview-tools{position:fixed;bottom:18px;left:50%;z-index:10;transform:translateX(-50%);display:flex;gap:3px;max-width:calc(100vw - 20px);padding:5px;border:1px solid #5d9ca77a;border-radius:15px;background:#effffcfa;box-shadow:0 9px 25px #275e6945}
+    .preview-tools button{min-width:36px;min-height:39px;border:0;border-radius:10px;padding:7px 9px;background:transparent;color:#275e66;white-space:nowrap;cursor:pointer}.preview-tools button[aria-pressed=true]{background:#317c86;color:#fffef6}
+    .variant-picker{position:fixed;z-index:10;left:50%;bottom:77px;transform:translateX(-50%);width:min(350px,calc(100vw - 24px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;border:1px solid #5d9ca77a;border-radius:15px;background:#effffcfa;box-shadow:0 9px 25px #275e6945}
+    .variant-picker button{min-height:37px;border:0;border-radius:10px;background:transparent;color:#275e66;cursor:pointer}.variant-picker button[aria-pressed=true]{background:#317c86;color:#fffef6}
+    .preview-panel{display:none;min-height:calc(100dvh - 88px);padding:20vh 22px 105px}.preview-panel .reef-panel{max-width:410px;margin:auto}.preview-panel p{color:var(--reef-muted);line-height:1.6}
+    body.show-chat .reef-home,body.show-chat .variant-picker{display:none}body.show-chat .preview-panel{display:block}.reef-caption{bottom:185px!important}
+  </style>
+</head>
+<body>
+  <main class="skin-clear-reef" data-emotion="reef" data-orb-variant="angry" id="skin">
+    <div class="reef-veil" aria-hidden="true"></div>
+    <header class="reef-header"><span class="reef-brand">三思而后行</span><button class="reef-text-button" type="button" id="view-toggle">查看控件</button></header>
+    <section class="reef-home" aria-label="澄礁首页预览"><div class="reef-orb-wrap"><button class="reef-orb" type="button" id="orb" aria-label="进入生气"><span class="reef-orb-art" aria-hidden="true"></span><span class="reef-pearl-glow" aria-hidden="true"></span><span class="reef-orb-label" id="orb-label">生气</span></button></div><div class="reef-caption">在澄澈的海里，听见自己的声音</div></section>
+    <section class="preview-panel" aria-label="对话控件预览"><div class="reef-panel"><h2 class="reef-panel-title">先让心绪慢慢浮上来</h2><div class="reef-chat"><div class="reef-bubble reef-bubble--assistant">此刻最想说出的感受是什么？</div><div class="reef-bubble reef-bubble--user">我想先停下来想一想。</div></div><p>每一步都可以慢一点。</p><div class="reef-input-row"><textarea class="reef-input" aria-label="输入回答" placeholder="写下此刻的想法…"></textarea><button class="reef-button" type="button">提交</button></div></div></section>
+  </main>
+  <nav class="variant-picker" aria-label="情绪球外观"><button type="button" data-variant="angry" aria-pressed="true">生气</button><button type="button" data-variant="anxious" aria-pressed="false">焦虑</button><button type="button" data-variant="excited" aria-pressed="false">兴奋</button><button type="button" data-variant="tired" aria-pressed="false">疲惫</button><button type="button" data-variant="irritable" aria-pressed="false">烦躁</button><button type="button" data-variant="afraid" aria-pressed="false">害怕</button><button type="button" data-variant="low" aria-pressed="false">低落</button><button type="button" data-variant="downfall" aria-pressed="false">堕落</button></nav>
+  <nav class="preview-tools" aria-label="预览切换"><button type="button" data-emotion="reef" aria-pressed="true">礁</button><button type="button" data-emotion="coral" aria-pressed="false">珊</button><button type="button" data-emotion="lagoon" aria-pressed="false">蓝</button><button type="button" data-emotion="sand" aria-pressed="false">沙</button><button type="button" data-emotion="lilac" aria-pressed="false">暮</button><button type="button" id="panel-toggle">控件</button></nav>
+  <script src="../skin.js"></script><script>
+    const skin=document.getElementById('skin'),orb=document.getElementById('orb');
+    document.querySelectorAll('.preview-tools [data-emotion]').forEach(button=>button.addEventListener('click',()=>{skin.dataset.emotion=button.dataset.emotion;document.querySelectorAll('.preview-tools [data-emotion]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)))}));
+    document.querySelectorAll('[data-variant]').forEach(button=>button.addEventListener('click',()=>{skin.dataset.orbVariant=button.dataset.variant;document.getElementById('orb-label').textContent=button.textContent;orb.setAttribute('aria-label','进入'+button.textContent);document.querySelectorAll('[data-variant]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)))}));
+    orb.addEventListener('click',()=>ClearReefSkin.playBurst(orb));
+    const toggle=()=>{document.body.classList.toggle('show-chat');document.getElementById('panel-toggle').setAttribute('aria-pressed',String(document.body.classList.contains('show-chat')));document.getElementById('view-toggle').textContent=document.body.classList.contains('show-chat')?'返回首页':'查看控件'};
+    document.getElementById('panel-toggle').addEventListener('click',toggle);document.getElementById('view-toggle').addEventListener('click',toggle);
+  </script>
+</body></html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#070c19"/><stop offset=".55" stop-color="#111b2c"/><stop offset="1" stop-color="#0b101c"/></linearGradient>
+    <linearGradient id="pane" x2="1" y2="1"><stop stop-color="#27354a" stop-opacity=".55"/><stop offset=".5" stop-color="#0c1526" stop-opacity=".09"/><stop offset="1" stop-color="#9caabd" stop-opacity=".13"/></linearGradient>
+    <linearGradient id="horizon" x2="0" y2="1"><stop stop-color="#34445d" stop-opacity=".13"/><stop offset="1" stop-color="#080d18" stop-opacity=".9"/></linearGradient>
+    <radialGradient id="dim" cx=".51" cy=".36" r=".52"><stop stop-color="#8b9bb9" stop-opacity=".13"/><stop offset="1" stop-color="#8b9bb9" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h900v1600H0z"/>
+  <path fill="url(#dim)" d="M0 0h900v1600H0z"/>
+  <g fill="#c6d5e5" opacity=".35">
+    <circle cx="162" cy="166" r="1.2"/><circle cx="287" cy="290" r=".8"/><circle cx="584" cy="197" r="1"/><circle cx="736" cy="340" r="1.3"/><circle cx="686" cy="580" r=".8"/><circle cx="221" cy="596" r=".9"/><circle cx="476" cy="111" r=".7"/><circle cx="814" cy="102" r=".8"/><circle cx="94" cy="472" r=".6"/>
+  </g>
+  <path d="M0 1138q180-46 340-18t335-9q105-20 225 16v473H0z" fill="url(#horizon)"/>
+  <g fill="#151f2d" opacity=".68"><path d="M0 1229h77v371H0zM92 1180h82v420H92zM188 1275h66v325h-66zM659 1240h63v360h-63zM736 1177h102v423H736zM849 1275h51v325h-51z"/></g>
+  <g fill="#c3ae92" opacity=".23"><path d="M119 1236h7v3h-7zM148 1281h5v3h-5zM209 1312h6v3h-6zM681 1283h6v3h-6zM764 1242h5v3h-5zM802 1280h7v3h-7z"/></g>
+  <g fill="none" stroke="#9ba9c3" stroke-opacity=".12" stroke-width="3"><path d="M28 0v1600M872 0v1600M0 70h900M0 1462h900"/><path d="M53 0v1600M847 0v1600" stroke-opacity=".07"/></g>
+  <path d="M52 0h4v1600h-4zM844 0h4v1600h-4z" fill="url(#pane)"/>
+  <path d="M0 0h900v1600H0z" fill="none" stroke="#050b15" stroke-width="40" opacity=".42"/>
+</svg>

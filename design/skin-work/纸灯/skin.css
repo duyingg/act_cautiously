@@ -1,0 +1,91 @@
+/* 纸灯 v4：折叠银杏纸叶构成情绪球。 */
+.skin-paper-lantern {
+  --paper-ink:#43372f;
+  --paper-muted:#736458;
+  --paper-line:rgba(124,91,62,.25);
+  --paper-surface:rgba(255,250,237,.79);
+  --paper-surface-strong:rgba(255,249,233,.93);
+  --paper-accent:#b66c42;
+  --paper-accent-dark:#8c472c;
+  --paper-orb-light:#ffe9b3;
+  --paper-orb-mid:#efa862;
+  --paper-orb-deep:#ae5d43;
+  position:relative;
+  isolation:isolate;
+  min-height:100dvh;
+  color:var(--paper-ink);
+  color-scheme:light;
+  background:#f7ecd6 url("./assets/paper-ginkgo.png") center center / cover no-repeat;
+  font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+}
+.skin-paper-lantern[data-emotion="cool"] { --paper-accent:#4d8b89; --paper-accent-dark:#356967; --paper-orb-light:#d9f0dc; --paper-orb-mid:#93c4b0; --paper-orb-deep:#4e8e8c; }
+.skin-paper-lantern[data-emotion="blue"] { --paper-accent:#5f789f; --paper-accent-dark:#435c83; --paper-orb-light:#e5ecf7; --paper-orb-mid:#adc0db; --paper-orb-deep:#637ca9; }
+.skin-paper-lantern[data-emotion="rose"] { --paper-accent:#aa6c76; --paper-accent-dark:#884f60; --paper-orb-light:#fbe6dc; --paper-orb-mid:#eab5aa; --paper-orb-deep:#af7481; }
+.skin-paper-lantern[data-emotion="violet"] { --paper-accent:#846f9e; --paper-accent-dark:#685583; --paper-orb-light:#f2eaf5; --paper-orb-mid:#c9b8d9; --paper-orb-deep:#8e78aa; }
+.skin-paper-lantern .paper-veil { position:fixed; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(180deg,rgba(255,252,241,.32),rgba(255,251,240,.12) 35%,rgba(252,235,207,.18)); }
+.skin-paper-lantern :focus-visible { outline:2px solid var(--paper-accent-dark); outline-offset:4px; }
+
+.skin-paper-lantern .paper-header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:max(22px,env(safe-area-inset-top)) 25px 0; }
+.skin-paper-lantern .paper-brand { font:500 20px/1.4 Georgia,"Noto Serif SC",serif; letter-spacing:.18em; color:var(--paper-ink); }
+.skin-paper-lantern .paper-text-button { min-width:44px; min-height:44px; padding:8px 3px; border:0; background:transparent; color:var(--paper-ink); font:inherit; cursor:pointer; }
+.skin-paper-lantern .paper-text-button:hover { color:var(--paper-accent-dark); }
+.skin-paper-lantern .paper-home { min-height:min(720px,calc(100dvh - 85px)); display:grid; place-items:center; position:relative; padding:28px 20px 102px; }
+/* 聊天、输入、按钮：映射到 2.0 组件时可选。 */
+.skin-paper-lantern .paper-panel { padding:20px; border:1px solid var(--paper-line); border-radius:22px; background:var(--paper-surface); box-shadow:0 12px 34px rgba(115,79,44,.14); backdrop-filter:blur(10px); }
+.skin-paper-lantern .paper-panel-title { margin:0 0 16px; font:500 17px/1.5 Georgia,"Noto Serif SC",serif; color:var(--paper-accent-dark); letter-spacing:.07em; }
+.skin-paper-lantern .paper-chat { display:flex; flex-direction:column; gap:12px; }
+.skin-paper-lantern .paper-bubble { max-width:88%; padding:13px 16px; border-radius:16px; line-height:1.65; font-size:15px; overflow-wrap:anywhere; }
+.skin-paper-lantern .paper-bubble--assistant { align-self:flex-start; border:1px solid rgba(153,114,78,.19); border-bottom-left-radius:5px; background:rgba(255,253,245,.95); color:var(--paper-ink); }
+.skin-paper-lantern .paper-bubble--user { align-self:flex-end; border:1px solid rgba(154,102,68,.24); border-bottom-right-radius:5px; background:#f1d9ba; color:#4d392e; }
+.skin-paper-lantern .paper-input-row { display:flex; align-items:flex-end; gap:9px; padding:8px; border:1px solid rgba(151,111,76,.3); border-radius:18px; background:var(--paper-surface-strong); box-shadow:0 8px 24px rgba(111,72,42,.13); }
+.skin-paper-lantern .paper-input { flex:1; min-width:0; min-height:45px; max-height:160px; padding:10px 12px; resize:vertical; border:0; outline:0; background:transparent; color:var(--paper-ink); font:inherit; font-size:15px; line-height:1.5; }
+.skin-paper-lantern .paper-input::placeholder { color:#87776a; }
+.skin-paper-lantern .paper-input:focus-visible { outline:2px solid var(--paper-accent-dark); outline-offset:-2px; border-radius:10px; }
+.skin-paper-lantern .paper-button { min-height:44px; padding:10px 17px; border:1px solid var(--paper-accent-dark); border-radius:12px; background:var(--paper-accent); color:#fffaf0; font:inherit; font-size:14px; font-weight:600; line-height:1.3; cursor:pointer; box-shadow:0 4px 10px rgba(133,77,45,.15); }
+.skin-paper-lantern .paper-button:hover { filter:brightness(.94); }
+.skin-paper-lantern .paper-button:active { transform:translateY(1px); }
+.skin-paper-lantern .paper-button:disabled { opacity:.48; cursor:not-allowed; }
+.skin-paper-lantern .paper-button--quiet { background:rgba(255,249,234,.87); color:var(--paper-accent-dark); border-color:var(--paper-line); box-shadow:none; }
+
+/* 转场层挂在 document.body，路由换页时仍能完成收尾。 */
+.paper-burst-layer { position:fixed; inset:0; z-index:9999; overflow:hidden; pointer-events:none; }
+.paper-burst-flash { position:absolute; left:var(--burst-x); top:var(--burst-y); width:var(--burst-size); height:var(--burst-size); border-radius:50%; background:radial-gradient(circle,rgba(255,255,239,.96),rgba(255,221,157,.6) 35%,transparent 70%); transform:translate(-50%,-50%); animation:paper-flash .52s ease-out both; }
+.paper-burst-halo { position:absolute; left:var(--burst-x); top:var(--burst-y); width:var(--burst-size); height:var(--burst-size); border:2px solid rgba(247,203,132,.77); border-radius:50%; transform:translate(-50%,-50%) scale(.55); animation:paper-halo .72s ease-out both; }
+
+@keyframes paper-flash { 0% { opacity:0; scale:.72; } 27% { opacity:1; scale:1.04; } 100% { opacity:0; scale:1.2; } }
+@keyframes paper-halo { to { opacity:0; transform:translate(-50%,-50%) scale(1.65); } }
+@media (max-width:360px) { .skin-paper-lantern .paper-header { padding-left:18px; padding-right:18px; } .skin-paper-lantern .paper-bubble { max-width:94%; } }
+@media (prefers-reduced-motion:reduce) { .skin-paper-lantern .paper-orb-art,.skin-paper-lantern .paper-orb-light { animation:none!important; } .paper-burst-layer { display:none!important; } }
+
+/* 纸艺球：自然纸叶始终保持暖色，情绪色只影响内芯与控件。 */
+.skin-paper-lantern .paper-orb-wrap { position:relative; display:grid; place-items:center; width:clamp(270px,80vw,360px); aspect-ratio:1; }
+.skin-paper-lantern .paper-orb-wrap::after { content:""; position:absolute; left:25%; right:25%; bottom:10%; height:6%; border-radius:50%; background:rgba(129,83,47,.18); filter:blur(18px); pointer-events:none; }
+.skin-paper-lantern .paper-orb { position:relative; isolation:isolate; display:grid; place-items:center; width:100%; height:100%; padding:20%; border:0; border-radius:50%; background:transparent; color:var(--paper-ink); text-align:center; font:500 clamp(25px,7vw,36px)/1.3 Georgia,"Noto Serif SC",serif; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.skin-paper-lantern .paper-orb-center { position:absolute; inset:29%; z-index:0; border-radius:50%; background:radial-gradient(circle at 47% 40%,#fffcf0,var(--paper-orb-light) 72%,var(--paper-orb-mid)); box-shadow:0 0 28px rgba(255,241,198,.48),inset 0 0 14px rgba(148,92,54,.12); pointer-events:none; }
+.skin-paper-lantern .paper-orb-art { position:absolute; inset:0; z-index:1; background:url("./assets/ginkgo-fold-orb.png") center / contain no-repeat; filter:drop-shadow(0 10px 15px rgba(119,73,44,.18)); transform-origin:center; animation:paper-fold-breathe 6.8s ease-in-out infinite; pointer-events:none; }
+.skin-paper-lantern .paper-orb-light { position:absolute; inset:22%; z-index:2; border-radius:50%; background:radial-gradient(circle,rgba(255,255,244,.42),transparent 66%); mix-blend-mode:screen; opacity:.3; animation:paper-light-pass 8s ease-in-out infinite alternate; pointer-events:none; }
+.skin-paper-lantern .paper-orb-label { position:relative; z-index:3; max-width:45%; overflow-wrap:anywhere; color:#604332; font-size:clamp(23px,6.5vw,34px); letter-spacing:.08em; text-shadow:0 1px 4px #fff8e8,0 0 13px #fff8e8; }
+.skin-paper-lantern .paper-orb:hover .paper-orb-art { filter:brightness(1.04) drop-shadow(0 13px 18px rgba(119,73,44,.21)); }
+.skin-paper-lantern .paper-orb.is-breaking { opacity:0; animation:none; transition:opacity .16s ease; }
+.skin-paper-lantern .paper-caption { position:absolute; left:0; right:0; bottom:48px; color:var(--paper-muted); text-align:center; font-size:12px; letter-spacing:.17em; }
+@keyframes paper-fold-breathe { 0%,100% { transform:scale(.985) rotate(-.6deg); } 50% { transform:scale(1.018) rotate(.6deg); } }
+@keyframes paper-light-pass { from { transform:translate(-6%,-2%); opacity:.3; } to { transform:translate(7%,3%); opacity:.7; } }
+
+/* 碎片截取原球图像，因此撕裂后仍保留纸纹和叶脉。 */
+.paper-burst-flash { background:radial-gradient(circle,rgba(255,250,228,.68),rgba(255,237,194,.21) 45%,transparent 70%); }
+.paper-burst-halo { border:1px solid rgba(180,122,78,.43); box-shadow:none; }
+.paper-burst-piece { position:absolute; left:var(--burst-x); top:var(--burst-y); width:var(--burst-size); height:var(--burst-size); clip-path:var(--petal-clip); background:url("./assets/ginkgo-fold-orb.png") center / contain no-repeat; transform:translate(-50%,-50%); animation:paper-petal-release .95s cubic-bezier(.2,.65,.25,1) both; animation-delay:var(--piece-delay); }
+@keyframes paper-petal-release { 0% { opacity:1; transform:translate(-50%,-50%) rotate(0) scale(1); } 35% { opacity:1; } 100% { opacity:0; transform:translate(calc(-50% + var(--piece-x)),calc(-50% + var(--piece-y))) rotate(var(--piece-rotation)) scale(.72); } }
+
+/* 只移动原纸叶的折向、缩放和内芯剪影；呼吸与透光节奏始终一致。 */
+.skin-paper-lantern .paper-orb-art { rotate:var(--leaf-angle,0deg);scale:var(--leaf-scale,1);translate:var(--leaf-x,0%) var(--leaf-y,0%); }
+.skin-paper-lantern .paper-orb-center { border-radius:var(--core-shape,50%);transform:translate(var(--core-x,0%),var(--core-y,0%)) rotate(var(--core-angle,0deg)) scale(var(--core-scale,1)); }
+.skin-paper-lantern[data-orb-variant=angry] { --leaf-angle:-14deg;--leaf-scale:1.04;--leaf-x:1%;--core-shape:44% 56% 48% 52%;--core-angle:-9deg;--core-scale:1.04; }
+.skin-paper-lantern[data-orb-variant=anxious] { --leaf-angle:7deg;--leaf-scale:.98;--leaf-y:1%;--core-shape:52% 48% 54% 46%;--core-angle:8deg;--core-x:-2%; }
+.skin-paper-lantern[data-orb-variant=excited] { --leaf-angle:17deg;--leaf-scale:1.055;--leaf-y:-1%;--core-shape:48% 52% 46% 54%;--core-angle:13deg;--core-scale:1.03; }
+.skin-paper-lantern[data-orb-variant=tired] { --leaf-angle:-5deg;--leaf-scale:.965;--leaf-y:2%;--core-shape:55% 45% 52% 48%;--core-angle:-5deg;--core-y:3%;--core-scale:.96; }
+.skin-paper-lantern[data-orb-variant=irritable] { --leaf-angle:-19deg;--leaf-scale:1.015;--leaf-x:2%;--core-shape:46% 54% 43% 57%;--core-angle:-13deg;--core-x:2%; }
+.skin-paper-lantern[data-orb-variant=afraid] { --leaf-angle:12deg;--leaf-scale:.975;--leaf-x:-1%;--core-shape:54% 46% 48% 52%;--core-angle:10deg;--core-x:-2%;--core-scale:.96; }
+.skin-paper-lantern[data-orb-variant=low] { --leaf-angle:2deg;--leaf-scale:.95;--leaf-y:2%;--core-shape:56% 44% 55% 45%;--core-y:3%;--core-scale:.94; }
+.skin-paper-lantern[data-orb-variant=downfall] { --leaf-angle:-11deg;--leaf-scale:.96;--leaf-x:-1%;--leaf-y:2%;--core-shape:48% 52% 57% 43%;--core-angle:-11deg;--core-y:4%;--core-scale:.95; }
+

@@ -1,0 +1,62 @@
+/* Map the Moss Stone visual skin onto the current app structure. */
+body.skin-moss-stone{
+  --bg:#e9f1e6;--paper:#f7f8f0e8;--ink:#273a32;--muted:#697b6e;
+  --green:#557b65;--soft:#e3ebe0;--line:#4c69552e;--lime:#f8fbf3;
+  --shadow:0 12px 34px #47664b1e;
+  background:radial-gradient(ellipse 58% 36% at 78% 16%,#d5e8d2 0,transparent 72%),radial-gradient(ellipse 75% 56% at 11% 84%,#dbe9d5 0,transparent 75%),linear-gradient(155deg,#f3f7eb,#e9f1e6 57%,#e3ebe2);
+  color:var(--moss-ink);
+}
+body.skin-moss-stone.editor-view,body.skin-moss-stone[data-page=review]{background:radial-gradient(ellipse 58% 36% at 78% 16%,#d5e8d2 0,transparent 72%),radial-gradient(ellipse 75% 56% at 11% 84%,#dbe9d5 0,transparent 75%),linear-gradient(155deg,#f3f7eb,#e9f1e6 57%,#e3ebe2)}
+.skin-moss-stone .shell{background:transparent;color:var(--moss-ink)}
+.skin-moss-stone .home-header.moss-header{position:absolute;top:0;left:0;right:0;z-index:5;color:var(--moss-ink)}
+.skin-moss-stone .home-brand.moss-brand,.skin-moss-stone .home-edit,.skin-moss-stone .home-settings{color:var(--moss-ink);text-shadow:0 1px 8px #f7f8f0cc}
+.skin-moss-stone .moss-header .moss-brand,.skin-moss-stone .moss-header .moss-text-button{font:500 16px/1.4 Georgia,"Noto Serif SC",serif;letter-spacing:.04em}
+.skin-moss-stone .home-stage.moss-home{position:absolute;inset:0;min-height:100dvh;padding:70px 20px 95px;display:grid;place-items:center;touch-action:pan-y}
+.skin-moss-stone .moss-orb-wrap{translate:0 -5vh}
+.skin-moss-stone .emotion-orb.moss-orb{filter:var(--skin-emotion-filter,none)}
+.skin-moss-stone .emotion-orb-label.moss-orb-label{margin:0;width:auto}
+.skin-moss-stone .root-dots{top:76%}
+.skin-moss-stone .root-dot{background:#68867477;box-shadow:none}.skin-moss-stone .root-dot.active{background:var(--moss-accent);box-shadow:0 0 9px #557b6544}
+.skin-moss-stone .home-stage[data-swipe=left] .moss-orb-wrap{animation:moss-swipe-left .3s ease-out both}
+.skin-moss-stone .home-stage[data-swipe=right] .moss-orb-wrap{animation:moss-swipe-right .3s ease-out both}
+body.skin-moss-stone[data-swipe-effect=none] .home-stage[data-swipe] .moss-orb-wrap{animation:none}
+body.skin-moss-stone[data-swipe-effect=fade] .home-stage[data-swipe] .moss-orb-wrap{animation:moss-swipe-fade .3s ease-out both}
+@keyframes moss-swipe-left{from{opacity:.4;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes moss-swipe-right{from{opacity:.4;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes moss-swipe-fade{from{opacity:.25}to{opacity:1}}
+.skin-moss-stone .header,.skin-moss-stone .edit-header,.skin-moss-stone .settings-header{background:transparent;backdrop-filter:none;color:var(--moss-ink)}
+.skin-moss-stone .header,.skin-moss-stone .edit-header,.skin-moss-stone .settings-header{margin-left:-12px}
+.skin-moss-stone .header .back,.skin-moss-stone .edit-header .back,.skin-moss-stone .settings-header .back,.skin-moss-stone .edit-header strong,.skin-moss-stone .settings-header h1,.skin-moss-stone .header-center{color:var(--moss-ink)}
+.skin-moss-stone .home-edit,.skin-moss-stone .home-settings,.skin-moss-stone .edit-button,.skin-moss-stone .text-button,.skin-moss-stone .back{color:var(--moss-accent-dark)}
+.skin-moss-stone .state-name h1,.skin-moss-stone .review-header h1,.skin-moss-stone .review-stats h2,.skin-moss-stone .review-history h2,.skin-moss-stone .review-notes h2{color:var(--moss-accent-dark)}
+.skin-moss-stone .state-content{padding-top:0}
+.skin-moss-stone .reminder.moss-panel,.skin-moss-stone .why-panel.moss-panel{background:var(--moss-surface);border:1px solid var(--moss-line);color:var(--moss-ink);box-shadow:0 12px 34px #47664b1e;backdrop-filter:blur(10px)}
+.skin-moss-stone .reminder .words{color:var(--moss-ink);font-family:"Noto Sans SC","Microsoft YaHei",sans-serif}
+.skin-moss-stone .why-panel h2.moss-panel-title{color:var(--moss-accent-dark);font:500 18px/1.5 Georgia,"Noto Serif SC",serif}
+.skin-moss-stone .why-question{display:block;max-width:100%;width:max-content;margin:0 0 16px;color:var(--moss-ink);font-size:18px}
+.skin-moss-stone #why-form.moss-input-row{display:flex;flex-direction:row;align-items:flex-end;gap:8px;padding:8px;background:var(--moss-surface-strong);border:1px solid var(--moss-line)}
+.skin-moss-stone #why-input.moss-input{width:auto;flex:1;min-height:56px;max-height:160px;border:0;background:transparent;color:var(--moss-ink);font:16px/1.5 "Noto Sans SC",sans-serif;padding:10px 8px}
+.skin-moss-stone #why-form .moss-button{align-self:flex-end;min-width:70px;min-height:44px;font:600 14px/1.3 "Noto Sans SC",sans-serif}
+.skin-moss-stone .warning,.skin-moss-stone .searchbar,.skin-moss-stone .result,.skin-moss-stone .empty,.skin-moss-stone .tree-editor,.skin-moss-stone .tree-edit-row,.skin-moss-stone .settings-group,.skin-moss-stone .backup-card,.skin-moss-stone .dialog,.skin-moss-stone .more-fields,.skin-moss-stone .concept-name,.skin-moss-stone .concept-reminder,.skin-moss-stone .field,.skin-moss-stone .concept-option,.skin-moss-stone .note-input,.skin-moss-stone .draft-card{background:var(--moss-surface);border:1px solid var(--moss-line);color:var(--moss-ink);box-shadow:0 8px 24px #47664b1a;backdrop-filter:blur(10px)}
+.skin-moss-stone .settings-group{padding:15px 16px 10px;border-radius:18px;margin-bottom:18px}
+.skin-moss-stone .settings-row,.skin-moss-stone .settings-link,.skin-moss-stone .settings-static{background:transparent;box-shadow:none}
+.skin-moss-stone .settings-group>:last-child{border-bottom:0}
+.skin-moss-stone .searchbar input,.skin-moss-stone .concept-name,.skin-moss-stone .concept-reminder,.skin-moss-stone .field,.skin-moss-stone .note-input{color:var(--moss-ink)}
+.skin-moss-stone input::placeholder,.skin-moss-stone textarea::placeholder{color:var(--moss-muted)}
+.skin-moss-stone .search-icon,.skin-moss-stone .result strong,.skin-moss-stone .tree-name,.skin-moss-stone .concept-label,.skin-moss-stone .more-fields summary,.skin-moss-stone .settings-group h2,.skin-moss-stone .settings-row,.skin-moss-stone .settings-link,.skin-moss-stone .settings-static,.skin-moss-stone .backup-card h3,.skin-moss-stone .review-section-title h2{color:var(--moss-ink)}
+.skin-moss-stone .scope-note,.skin-moss-stone .skin-description,.skin-moss-stone .skin-status,.skin-moss-stone .skin-control,.skin-moss-stone .settings-row small,.skin-moss-stone .settings-link small,.skin-moss-stone .settings-footnote,.skin-moss-stone .backup-card p,.skin-moss-stone .quiet,.skin-moss-stone .draft-state,.skin-moss-stone .review-empty,.skin-moss-stone .result-path,.skin-moss-stone .search-meta{color:var(--moss-muted)}
+.skin-moss-stone .settings-row,.skin-moss-stone .settings-link,.skin-moss-stone .settings-static,.skin-moss-stone .stat-row,.skin-moss-stone .session-row{border-color:var(--moss-line)}
+.skin-moss-stone .settings-row select,.skin-moss-stone .preference-card select,.skin-moss-stone .skin-control input[type=color],.skin-moss-stone .text-preview{background:#f7f8f0;color:var(--moss-ink);border:1px solid var(--moss-line)}
+.skin-moss-stone .skin-control input[type=range]{accent-color:var(--moss-accent)}
+.skin-moss-stone .skin-mode button.active{background:#e3ebe0;color:var(--moss-accent-dark);border-color:var(--moss-accent)}
+.skin-moss-stone .primary,.skin-moss-stone .secondary,.skin-moss-stone .note-save,.skin-moss-stone .clear-search,.skin-moss-stone .move{background:var(--moss-accent);color:#f8fbf3;border:1px solid var(--moss-accent-dark);box-shadow:none}
+.skin-moss-stone .quiet-button,.skin-moss-stone .skin-clear,.skin-moss-stone .tool-row,.skin-moss-stone .add-note{background:#f7f8f0cc;color:var(--moss-accent-dark);border-color:var(--moss-line)}
+.skin-moss-stone .stat-track{background:#68867440}.skin-moss-stone .stat-track i{background:linear-gradient(90deg,var(--moss-accent),#a1c6a2)}
+.skin-moss-stone .note-card{background:#edf3e8;color:var(--moss-ink);box-shadow:0 8px 25px #73502c26}.skin-moss-stone .note-card:nth-child(2n){background:#e0ebdd}
+.skin-moss-stone .editor-footer{background:#e9f1e6e8;color:var(--moss-muted)}
+.skin-moss-stone .overlay{background:#273a3288}
+.skin-moss-stone .dialog h3{color:var(--moss-accent-dark)}.skin-moss-stone .dialog p{color:var(--moss-muted)}
+.skin-moss-stone .danger,.skin-moss-stone .settings-danger strong{color:#9b493d}
+.skin-moss-stone #toast{background:#f7f8f0;color:var(--moss-ink);border-color:var(--moss-line)}
+@media(prefers-reduced-motion:reduce){.skin-moss-stone .home-stage[data-swipe] .moss-orb-wrap{animation:none}}
+

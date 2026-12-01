@@ -1,0 +1,36 @@
+/* 云栖：雾蓝纸面与低饱和的云朵剪影。 */
+.skin-cloud-rest{
+  --cloud-ink:#304a50;--cloud-muted:#657d82;--cloud-line:#678e9440;
+  --cloud-surface:#f2f7f4e8;--cloud-surface-strong:#e6f0ed;
+  --cloud-accent:#668d98;--cloud-accent-dark:#456c77;
+  --cloud-orb-light:#e1eff0;--cloud-orb-mid:#b7d3d7;--cloud-orb-deep:#83aab4;
+  color:var(--cloud-ink);color-scheme:light;
+  background:linear-gradient(180deg,#f3f6ef 0%,#eaf3f1 56%,#dfeced 100%);
+  font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;min-height:100dvh;position:relative;isolation:isolate;
+}
+.skin-cloud-rest[data-emotion=peach]{--cloud-accent:#aa8580;--cloud-accent-dark:#825e5b;--cloud-orb-light:#f0e2dc;--cloud-orb-mid:#dbbdb7;--cloud-orb-deep:#b08b89}
+.skin-cloud-rest[data-emotion=rain]{--cloud-accent:#728da9;--cloud-accent-dark:#506b88;--cloud-orb-light:#e1eaf1;--cloud-orb-mid:#b8cbde;--cloud-orb-deep:#88a4bf}
+.skin-cloud-rest[data-emotion=sage]{--cloud-accent:#7c9c91;--cloud-accent-dark:#597a70;--cloud-orb-light:#e5eee8;--cloud-orb-mid:#c2d9cb;--cloud-orb-deep:#92b2a4}
+.skin-cloud-rest[data-emotion=lilac]{--cloud-accent:#978da9;--cloud-accent-dark:#736987;--cloud-orb-light:#eeeaf1;--cloud-orb-mid:#d4c9df;--cloud-orb-deep:#a99cbb}
+.skin-cloud-rest :focus-visible{outline:2px solid var(--cloud-accent-dark);outline-offset:3px}
+.skin-cloud-rest .cloud-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:max(23px,env(safe-area-inset-top)) 25px 0}
+.skin-cloud-rest .cloud-brand,.skin-cloud-rest .cloud-text-button{font:500 16px/1.4 Georgia,"Noto Serif SC",serif;letter-spacing:.04em;color:var(--cloud-ink)}
+.skin-cloud-rest .cloud-text-button{min-width:44px;min-height:44px;padding:8px 3px;border:0;background:transparent;cursor:pointer}
+.skin-cloud-rest .cloud-home{display:grid;place-items:center;min-height:min(720px,calc(100dvh - 85px));position:relative;padding:28px 20px 102px}
+.skin-cloud-rest .cloud-orb-wrap{position:relative;display:grid;place-items:center;width:clamp(258px,76vw,324px);aspect-ratio:1.24;filter:drop-shadow(0 16px 18px #7499a230)}
+.skin-cloud-rest .cloud-orb{position:relative;display:grid;place-items:center;width:100%;height:100%;padding:20%;overflow:visible;border:0;background:transparent;box-shadow:none;color:#31545c;font:500 clamp(25px,7vw,36px)/1.3 Georgia,"Noto Serif SC",serif;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:cloud-orb-float 7.5s ease-in-out infinite}
+.skin-cloud-rest .cloud-orb::before{content:"";position:absolute;z-index:0;left:3%;right:3%;bottom:12%;height:56%;border-radius:48% 52% 47% 53% / 67% 67% 43% 43%;background:var(--cloud-orb-mid)}
+.skin-cloud-rest .cloud-orb::after{content:"";position:absolute;z-index:0;left:25%;top:9%;width:53%;height:66%;border-radius:50%;background:var(--cloud-orb-mid)}
+.skin-cloud-rest .cloud-orb-lobe{position:absolute;z-index:0;left:8%;top:25%;width:43%;height:53%;border-radius:50%;background:var(--cloud-orb-mid);pointer-events:none}
+.skin-cloud-rest .cloud-orb-label{position:relative;z-index:1;max-width:85%;overflow-wrap:anywhere;letter-spacing:.05em;transform:translateY(13px)}
+.skin-cloud-rest .cloud-orb.is-breaking{opacity:0;animation:none;transition:opacity .13s ease}
+@keyframes cloud-orb-float{0%,100%{transform:translateY(2px) scale(1)}50%{transform:translateY(-4px) scale(1.015)}}
+.skin-cloud-rest .cloud-panel{padding:20px;border:1px solid var(--cloud-line);border-radius:12px;background:var(--cloud-surface);box-shadow:0 7px 20px #60848912}
+.skin-cloud-rest .cloud-panel-title{margin:0 0 15px;color:var(--cloud-accent-dark);font:500 18px/1.5 Georgia,"Noto Serif SC",serif}
+.skin-cloud-rest .cloud-input-row{display:flex;align-items:flex-end;gap:9px;padding:8px;border:1px solid var(--cloud-line);border-radius:15px;background:var(--cloud-surface-strong)}
+.skin-cloud-rest .cloud-input{flex:1;min-width:0;min-height:45px;max-height:160px;padding:10px 12px;resize:vertical;border:0;background:transparent;color:var(--cloud-ink);font:16px/1.5 "Noto Sans SC",sans-serif}
+.skin-cloud-rest .cloud-button{min-height:44px;padding:10px 17px;border:1px solid var(--cloud-accent-dark);border-radius:11px;background:var(--cloud-accent-dark);color:#f7faf9;font:600 14px/1.3 "Noto Sans SC",sans-serif;cursor:pointer}
+.cloud-burst-layer{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none}
+.cloud-burst-fragment{position:absolute;left:var(--burst-x);top:var(--burst-y);width:var(--fragment-width);height:var(--fragment-height);border-radius:62% 38% 53% 47% / 55% 51% 49% 45%;background:linear-gradient(135deg,#f7fcfaf0,var(--fragment-color,#a8c8cf));box-shadow:0 3px 12px #6f939b30;transform:translate(-50%,-50%);animation:cloud-fragment-out .82s cubic-bezier(.18,.64,.23,1) both;animation-delay:var(--fragment-delay)}
+@keyframes cloud-fragment-out{0%{opacity:.9;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--fragment-x)),calc(-50% + var(--fragment-y))) rotate(var(--fragment-rotate)) scale(1.8)}}
+@media(prefers-reduced-motion:reduce){.skin-cloud-rest .cloud-orb{animation:none!important}.cloud-burst-layer{display:none!important}}

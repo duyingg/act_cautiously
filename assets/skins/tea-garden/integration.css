@@ -1,0 +1,39 @@
+/* Program layout for the art team's Tea Garden skin. Original skin.css and skin.js stay untouched. */
+body.skin-tea-garden{--bg:#dfe9d7;--paper:#f4f5e9df;--ink:#2e4438;--muted:#617465;--green:#4f7658;--soft:#edf1e2;--line:#6e846a4a;--lime:#d7e6d0;--shadow:0 14px 34px #4d664224;background:#dfe9d7 url('./assets/tea-garden.png') center / cover fixed no-repeat;color:var(--tea-ink)}
+.skin-tea-garden .shell{background:transparent;color:var(--tea-ink)}
+.skin-tea-garden .home-header.tea-header{position:absolute;top:0;left:0;right:0;z-index:5;padding:max(25px,env(safe-area-inset-top)) 25px 0;color:var(--tea-ink)}
+.skin-tea-garden .home-brand.tea-brand,.skin-tea-garden .tea-header .tea-text-button{font:500 16px/1.4 Georgia,"Noto Serif SC",serif;letter-spacing:.04em;color:var(--tea-ink)}
+.skin-tea-garden .home-stage.tea-home{position:absolute;inset:0;min-height:100dvh;padding:70px 20px 95px;display:grid;place-items:center;touch-action:pan-y}
+.skin-tea-garden .tea-orb-wrap{translate:0 -5vh}
+.skin-tea-garden .tea-orb-art{filter:var(--skin-emotion-filter,none) drop-shadow(0 13px 16px #3d563a47)}
+.skin-tea-garden .emotion-orb-label.tea-orb-label{margin:0;width:auto}
+.skin-tea-garden .root-dots{top:76%}.skin-tea-garden .root-dot{background:#61746580;box-shadow:none}.skin-tea-garden .root-dot.active{background:var(--tea-accent);box-shadow:0 0 10px var(--tea-accent)}
+.skin-tea-garden .home-stage[data-swipe=left] .tea-orb-wrap{animation:tea-swipe-left .3s ease-out both}.skin-tea-garden .home-stage[data-swipe=right] .tea-orb-wrap{animation:tea-swipe-right .3s ease-out both}
+body.skin-tea-garden[data-swipe-effect=none] .home-stage[data-swipe] .tea-orb-wrap{animation:none}body.skin-tea-garden[data-swipe-effect=fade] .home-stage[data-swipe] .tea-orb-wrap{animation:tea-swipe-fade .3s ease-out both}
+@keyframes tea-swipe-left{from{opacity:.4;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}@keyframes tea-swipe-right{from{opacity:.4;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}@keyframes tea-swipe-fade{from{opacity:.25}to{opacity:1}}
+.skin-tea-garden .header,.skin-tea-garden .edit-header,.skin-tea-garden .settings-header{background:transparent;backdrop-filter:none;color:var(--tea-ink)}
+.skin-tea-garden .header .back,.skin-tea-garden .edit-header .back,.skin-tea-garden .settings-header .back,.skin-tea-garden .edit-header strong,.skin-tea-garden .settings-header h1,.skin-tea-garden .header-center,.skin-tea-garden .home-edit,.skin-tea-garden .home-settings,.skin-tea-garden .edit-button,.skin-tea-garden .text-button{color:var(--tea-ink)}
+.skin-tea-garden .edit-button{background:transparent;border:0;box-shadow:none}
+.skin-tea-garden .state-name h1,.skin-tea-garden .review-header h1,.skin-tea-garden .review-stats h2,.skin-tea-garden .review-history h2,.skin-tea-garden .review-notes h2{color:var(--tea-ink)}
+.skin-tea-garden .state-content{padding-top:0}
+.skin-tea-garden .reminder.tea-panel,.skin-tea-garden .why-panel.tea-panel{background:var(--tea-surface);border:1px solid var(--tea-line);color:var(--tea-ink);box-shadow:0 14px 34px #4d664224;backdrop-filter:blur(12px)}
+.skin-tea-garden .reminder .words{color:var(--tea-ink)}.skin-tea-garden .why-panel h2.tea-panel-title{color:var(--tea-accent)}
+.skin-tea-garden .why-question.tea-bubble{display:block;max-width:100%;width:max-content;margin:0 0 16px;font-size:18px}
+.skin-tea-garden #why-form.tea-input-row{display:flex;flex-direction:row;align-items:flex-end;gap:8px;padding:8px;background:var(--tea-surface-strong);border:1px solid var(--tea-line)}
+.skin-tea-garden #why-input.tea-input{width:auto;flex:1;min-height:56px;max-height:160px;border:0;background:transparent;color:var(--tea-ink);padding:10px 8px}.skin-tea-garden #why-form .tea-button{align-self:flex-end;min-width:70px;min-height:44px}
+.skin-tea-garden .warning,.skin-tea-garden .searchbar,.skin-tea-garden .result,.skin-tea-garden .empty,.skin-tea-garden .tree-editor,.skin-tea-garden .tree-edit-row,.skin-tea-garden .settings-group,.skin-tea-garden .backup-card,.skin-tea-garden .dialog,.skin-tea-garden .more-fields,.skin-tea-garden .concept-name,.skin-tea-garden .concept-reminder,.skin-tea-garden .field,.skin-tea-garden .concept-option,.skin-tea-garden .note-input,.skin-tea-garden .draft-card{background:var(--tea-surface);border:1px solid var(--tea-line);color:var(--tea-ink);box-shadow:0 10px 32px #4d66421f;backdrop-filter:blur(12px)}
+.skin-tea-garden .settings-group{border-radius:20px}
+.skin-tea-garden .searchbar input,.skin-tea-garden .concept-name,.skin-tea-garden .concept-reminder,.skin-tea-garden .field,.skin-tea-garden .note-input,.skin-tea-garden .text-preview,.skin-tea-garden .stat-name,.skin-tea-garden .stat-count,.skin-tea-garden .stat-rate,.skin-tea-garden .session-row strong,.skin-tea-garden .note-card p{color:var(--tea-ink)}
+.skin-tea-garden input::placeholder,.skin-tea-garden textarea::placeholder{color:var(--tea-muted)}
+.skin-tea-garden .search-icon,.skin-tea-garden .result strong,.skin-tea-garden .tree-name,.skin-tea-garden .concept-label,.skin-tea-garden .more-fields summary,.skin-tea-garden .settings-group h2,.skin-tea-garden .settings-row,.skin-tea-garden .settings-link,.skin-tea-garden .settings-static,.skin-tea-garden .backup-card h3,.skin-tea-garden .review-section-title h2{color:var(--tea-ink)}
+.skin-tea-garden .scope-note,.skin-tea-garden .skin-description,.skin-tea-garden .skin-status,.skin-tea-garden .skin-control,.skin-tea-garden .settings-row small,.skin-tea-garden .settings-link small,.skin-tea-garden .settings-footnote,.skin-tea-garden .backup-card p,.skin-tea-garden .quiet,.skin-tea-garden .draft-state,.skin-tea-garden .review-empty,.skin-tea-garden .result-path,.skin-tea-garden .search-meta{color:var(--tea-muted)}
+.skin-tea-garden .settings-row,.skin-tea-garden .settings-link,.skin-tea-garden .settings-static,.skin-tea-garden .stat-row,.skin-tea-garden .session-row{border-color:var(--tea-line)}
+.skin-tea-garden .settings-row select,.skin-tea-garden .preference-card select,.skin-tea-garden .skin-control input[type=color],.skin-tea-garden .text-preview{background:#edf1e2;color:var(--tea-ink);border:1px solid var(--tea-line)}
+.skin-tea-garden .skin-control input[type=range]{accent-color:var(--tea-accent)}.skin-tea-garden .skin-mode button.active{background:#d7e6d0;color:var(--tea-ink);border-color:var(--tea-accent)}
+.skin-tea-garden .primary,.skin-tea-garden .secondary,.skin-tea-garden .note-save,.skin-tea-garden .clear-search,.skin-tea-garden .move{background:var(--tea-accent);color:#f9fbf3;border:1px solid var(--tea-accent);box-shadow:none}
+.skin-tea-garden .quiet-button,.skin-tea-garden .skin-clear,.skin-tea-garden .tool-row,.skin-tea-garden .add-note{background:#f4f5e9;color:var(--tea-ink);border-color:var(--tea-line)}
+.skin-tea-garden .stat-track{background:#61746530}.skin-tea-garden .stat-track i{background:var(--tea-accent)}
+.skin-tea-garden .note-card{background:#edf1e2;color:var(--tea-ink)}.skin-tea-garden .editor-footer{background:#dfe9d7e8;color:var(--tea-muted)}.skin-tea-garden .overlay{background:#1c2a2099}
+.skin-tea-garden .dialog h3{color:var(--tea-accent)}.skin-tea-garden .dialog p{color:var(--tea-muted)}.skin-tea-garden .danger,.skin-tea-garden .settings-danger strong{color:#a95149}.skin-tea-garden #toast{background:#f4f5e9;color:var(--tea-ink);border-color:var(--tea-line)}
+@media(prefers-reduced-motion:reduce){.skin-tea-garden .home-stage[data-swipe] .tea-orb-wrap{animation:none}}
+

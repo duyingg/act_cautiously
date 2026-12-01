@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>茶庭 · 绿色护眼皮肤预览</title><link rel="stylesheet" href="../skin.css">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#dce6d3}.skin-tea-garden{max-width:480px;margin:auto;min-height:100dvh}
+    .preview-tools{position:fixed;bottom:18px;left:50%;z-index:10;transform:translateX(-50%);display:flex;gap:3px;max-width:calc(100vw - 20px);padding:5px;border:1px solid #6e846a4a;border-radius:15px;background:#f2f5e9ef;box-shadow:0 9px 25px #405d3840}
+    .preview-tools button{min-width:36px;min-height:39px;border:0;border-radius:10px;padding:7px 9px;background:transparent;color:#3b5944;white-space:nowrap;cursor:pointer}
+    .preview-tools button[aria-pressed=true]{background:#4f7658;color:#fffef5}
+    .preview-panel{display:none;min-height:calc(100dvh - 88px);padding:20vh 22px 105px}.preview-panel .tea-panel{max-width:410px;margin:auto}.preview-panel .tea-bubble{margin-bottom:16px}.preview-panel p{color:var(--tea-muted);line-height:1.6}
+    body.show-chat .tea-home{display:none}body.show-chat .preview-panel{display:block}
+    .variant-picker{position:fixed;z-index:10;left:50%;bottom:77px;transform:translateX(-50%);width:min(350px,calc(100vw - 24px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;border:1px solid #6e846a4a;border-radius:15px;background:#f2f5e9ef;box-shadow:0 9px 25px #405d3840}
+    .variant-picker button{min-height:37px;border:0;border-radius:10px;background:transparent;color:#3b5944;cursor:pointer}.variant-picker button[aria-pressed=true]{background:#4f7658;color:#fffef5}
+    body.show-chat .variant-picker{display:none}.tea-caption{bottom:185px!important}
+  </style>
+</head>
+<body>
+  <main class="skin-tea-garden" data-emotion="leaf" data-orb-variant="angry" id="skin">
+    <header class="tea-header"><span class="tea-brand">三思而后行</span><button class="tea-text-button" type="button" id="view-toggle">查看控件</button></header>
+    <section class="tea-home" aria-label="茶庭首页预览"><div class="tea-orb-wrap"><button class="tea-orb" type="button" id="orb" aria-label="进入生气"><span class="tea-orb-art" aria-hidden="true"></span><span class="tea-steam" aria-hidden="true"></span><span class="tea-orb-label" id="orb-label">生气</span></button></div><div class="tea-caption">切换 8 种茶面，再轻触情绪球</div></section>
+    <section class="preview-panel" aria-label="对话控件预览"><div class="tea-panel"><h2 class="tea-panel-title">先给自己一点安静</h2><div class="tea-bubble">此刻，最想照顾自己的哪一部分？</div><p>慢一点，把想法写下来。</p><div class="tea-input-row"><textarea class="tea-input" aria-label="输入回答" placeholder="写下此刻的想法…"></textarea><button class="tea-button" type="button">提交</button></div></div></section>
+  </main>
+  <nav class="variant-picker" aria-label="情绪球造型"><button type="button" data-variant="angry" aria-pressed="true">生气</button><button type="button" data-variant="anxious" aria-pressed="false">焦虑</button><button type="button" data-variant="excited" aria-pressed="false">兴奋</button><button type="button" data-variant="tired" aria-pressed="false">疲惫</button><button type="button" data-variant="irritable" aria-pressed="false">烦躁</button><button type="button" data-variant="afraid" aria-pressed="false">害怕</button><button type="button" data-variant="low" aria-pressed="false">低落</button><button type="button" data-variant="downfall" aria-pressed="false">堕落</button></nav>
+  <nav class="preview-tools" aria-label="预览切换"><button type="button" data-emotion="leaf" aria-pressed="true">叶</button><button type="button" data-emotion="clay" aria-pressed="false">土</button><button type="button" data-emotion="rain" aria-pressed="false">雨</button><button type="button" data-emotion="light" aria-pressed="false">光</button><button type="button" data-emotion="lilac" aria-pressed="false">暮</button><button type="button" id="panel-toggle">控件</button></nav>
+  <script src="../skin.js"></script><script>
+    document.querySelectorAll('.preview-tools [data-emotion]').forEach(button=>button.addEventListener('click',()=>{document.getElementById('skin').dataset.emotion=button.dataset.emotion;document.querySelectorAll('.preview-tools [data-emotion]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));}));
+    document.querySelectorAll('[data-variant]').forEach(button=>button.addEventListener('click',()=>{document.getElementById('skin').dataset.orbVariant=button.dataset.variant;document.getElementById('orb-label').textContent=button.textContent;document.getElementById('orb').setAttribute('aria-label','进入'+button.textContent);document.querySelectorAll('[data-variant]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));}));
+    document.getElementById('orb').addEventListener('click',event=>TeaGardenSkin.playBurst(event.currentTarget));
+    const toggle=()=>{document.body.classList.toggle('show-chat');document.getElementById('panel-toggle').setAttribute('aria-pressed',String(document.body.classList.contains('show-chat')));document.getElementById('view-toggle').textContent=document.body.classList.contains('show-chat')?'返回首页':'查看控件'};
+    document.getElementById('panel-toggle').addEventListener('click',toggle);document.getElementById('view-toggle').addEventListener('click',toggle);
+  </script>
+</body></html>

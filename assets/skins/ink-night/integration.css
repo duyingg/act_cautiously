@@ -1,0 +1,61 @@
+/* Map the independent Ink Night art skin to the current app pages. */
+body.skin-ink-night{
+  --bg:#0d151d;--paper:#1a242dec;--ink:#d9e0e4;--muted:#94a0a8;
+  --green:#96aab4;--soft:#26343e;--line:#91a5b22e;--lime:#c1cdd2;
+  --shadow:0 15px 35px #0006;
+  background:radial-gradient(ellipse 75% 45% at 50% 43%,#42556519,transparent 72%),repeating-linear-gradient(171deg,transparent 0 5px,#ffffff02 6px 7px,transparent 8px 19px),linear-gradient(165deg,#121b24 0%,#0d151d 50%,#090f16 100%);
+  color:var(--ink-night-text);
+}
+body.skin-ink-night.editor-view,body.skin-ink-night[data-page=review]{background:radial-gradient(ellipse 75% 45% at 50% 43%,#42556519,transparent 72%),repeating-linear-gradient(171deg,transparent 0 5px,#ffffff02 6px 7px,transparent 8px 19px),linear-gradient(165deg,#121b24 0%,#0d151d 50%,#090f16 100%)}
+.skin-ink-night .shell{background:transparent;color:var(--ink-night-text)}
+.skin-ink-night .home-header.ink-header{position:absolute;top:0;left:0;right:0;z-index:5;color:var(--ink-night-text)}
+.skin-ink-night .home-brand.ink-brand,.skin-ink-night .home-edit,.skin-ink-night .home-settings{color:var(--ink-night-text);text-shadow:0 1px 10px #0009}
+.skin-ink-night .home-stage.ink-home{position:absolute;inset:0;min-height:100dvh;padding:70px 20px 95px;display:grid;place-items:center;touch-action:pan-y}
+.skin-ink-night .ink-orb-wrap{translate:0 -5vh}
+.skin-ink-night .emotion-orb.ink-orb{filter:var(--skin-emotion-filter,none)}
+.skin-ink-night .emotion-orb-label.ink-orb-label{margin:0;width:auto}
+.skin-ink-night .root-dots{top:76%}
+.skin-ink-night .root-dot{background:#91a5b24d;box-shadow:none}.skin-ink-night .root-dot.active{background:var(--ink-night-accent);box-shadow:0 0 8px #96aab466}
+.skin-ink-night .home-stage[data-swipe=left] .ink-orb-wrap{animation:ink-swipe-left .3s ease-out both}
+.skin-ink-night .home-stage[data-swipe=right] .ink-orb-wrap{animation:ink-swipe-right .3s ease-out both}
+body.skin-ink-night[data-swipe-effect=none] .home-stage[data-swipe] .ink-orb-wrap{animation:none}
+body.skin-ink-night[data-swipe-effect=fade] .home-stage[data-swipe] .ink-orb-wrap{animation:ink-swipe-fade .3s ease-out both}
+@keyframes ink-swipe-left{from{opacity:.4;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes ink-swipe-right{from{opacity:.4;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes ink-swipe-fade{from{opacity:.25}to{opacity:1}}
+.skin-ink-night .header,.skin-ink-night .edit-header,.skin-ink-night .settings-header{background:transparent;backdrop-filter:none;color:var(--ink-night-text)}
+.skin-ink-night .header .back,.skin-ink-night .edit-header .back,.skin-ink-night .settings-header .back,.skin-ink-night .edit-header strong,.skin-ink-night .settings-header h1,.skin-ink-night .header-center{color:var(--ink-night-text)}
+.skin-ink-night .home-edit,.skin-ink-night .home-settings,.skin-ink-night .edit-button,.skin-ink-night .text-button,.skin-ink-night .back{color:var(--ink-night-text)}
+.skin-ink-night .edit-button{background:#26343ec9;border:1px solid var(--ink-night-line);color:var(--ink-night-text)}
+.skin-ink-night .state-name h1,.skin-ink-night .review-header h1,.skin-ink-night .review-stats h2,.skin-ink-night .review-history h2,.skin-ink-night .review-notes h2{color:var(--ink-night-accent-soft)}
+.skin-ink-night .state-content{padding-top:0}
+.skin-ink-night .reminder.ink-panel,.skin-ink-night .why-panel.ink-panel{background:var(--ink-night-surface);border:1px solid var(--ink-night-line);color:var(--ink-night-text);box-shadow:0 15px 35px #0006;backdrop-filter:blur(13px)}
+.skin-ink-night .reminder .words{color:var(--ink-night-text);font-family:"Noto Sans SC","Microsoft YaHei",sans-serif}
+.skin-ink-night .why-panel h2.ink-panel-title{color:var(--ink-night-accent-soft);font:500 18px/1.5 Georgia,"Noto Serif SC",serif}
+.skin-ink-night .why-question{display:block;max-width:100%;width:max-content;margin:0 0 16px;color:var(--ink-night-text);font-size:18px}
+.skin-ink-night #why-form.ink-input-row{display:flex;flex-direction:row;align-items:flex-end;gap:8px;padding:8px;background:var(--ink-night-surface-strong);border:1px solid var(--ink-night-line)}
+.skin-ink-night #why-input.ink-input{width:auto;flex:1;min-height:56px;max-height:160px;border:0;background:transparent;color:var(--ink-night-text);font:16px/1.5 "Noto Sans SC",sans-serif;padding:10px 8px}
+.skin-ink-night #why-form .ink-button{align-self:flex-end;min-width:70px;min-height:44px;font:600 14px/1.3 "Noto Sans SC",sans-serif}
+.skin-ink-night .warning,.skin-ink-night .searchbar,.skin-ink-night .result,.skin-ink-night .empty,.skin-ink-night .tree-editor,.skin-ink-night .tree-edit-row,.skin-ink-night .settings-group,.skin-ink-night .backup-card,.skin-ink-night .dialog,.skin-ink-night .more-fields,.skin-ink-night .concept-name,.skin-ink-night .concept-reminder,.skin-ink-night .field,.skin-ink-night .concept-option,.skin-ink-night .note-input,.skin-ink-night .draft-card{background:var(--ink-night-surface);border:1px solid var(--ink-night-line);color:var(--ink-night-text);box-shadow:0 10px 30px #0005;backdrop-filter:blur(12px)}
+.skin-ink-night .settings-group{padding:15px 16px 10px;border-radius:18px;margin-bottom:18px}
+.skin-ink-night .settings-group h2{margin-bottom:8px;color:var(--ink-night-accent-soft);font-size:14px}
+.skin-ink-night .settings-row,.skin-ink-night .settings-link,.skin-ink-night .settings-static{padding-inline:2px;background:transparent;box-shadow:none}
+.skin-ink-night .settings-group>:last-child{border-bottom:0}
+.skin-ink-night .searchbar input,.skin-ink-night .concept-name,.skin-ink-night .concept-reminder,.skin-ink-night .field,.skin-ink-night .note-input{color:var(--ink-night-text)}
+.skin-ink-night input::placeholder,.skin-ink-night textarea::placeholder{color:var(--ink-night-muted)}
+.skin-ink-night .search-icon,.skin-ink-night .result strong,.skin-ink-night .tree-name,.skin-ink-night .concept-label,.skin-ink-night .more-fields summary,.skin-ink-night .settings-group h2,.skin-ink-night .settings-row,.skin-ink-night .settings-link,.skin-ink-night .settings-static,.skin-ink-night .backup-card h3,.skin-ink-night .review-section-title h2{color:var(--ink-night-text)}
+.skin-ink-night .scope-note,.skin-ink-night .skin-description,.skin-ink-night .skin-status,.skin-ink-night .skin-control,.skin-ink-night .settings-row small,.skin-ink-night .settings-link small,.skin-ink-night .settings-footnote,.skin-ink-night .backup-card p,.skin-ink-night .quiet,.skin-ink-night .draft-state,.skin-ink-night .review-empty,.skin-ink-night .result-path,.skin-ink-night .search-meta{color:var(--ink-night-muted)}
+.skin-ink-night .settings-row,.skin-ink-night .settings-link,.skin-ink-night .settings-static,.skin-ink-night .stat-row,.skin-ink-night .session-row{border-color:var(--ink-night-line)}
+.skin-ink-night .settings-row select,.skin-ink-night .preference-card select,.skin-ink-night .skin-control input[type=color],.skin-ink-night .text-preview{background:#17232c;color:var(--ink-night-text);border:1px solid var(--ink-night-line)}
+.skin-ink-night .skin-control input[type=range]{accent-color:var(--ink-night-accent)}
+.skin-ink-night .skin-mode button.active{background:#293843;color:var(--ink-night-accent-soft);border-color:var(--ink-night-accent)}
+.skin-ink-night .primary,.skin-ink-night .secondary,.skin-ink-night .note-save,.skin-ink-night .clear-search,.skin-ink-night .move{background:var(--ink-night-accent);color:#101923;border:1px solid var(--ink-night-accent);box-shadow:none}
+.skin-ink-night .quiet-button,.skin-ink-night .skin-clear,.skin-ink-night .tool-row,.skin-ink-night .add-note{background:#26343ec9;color:var(--ink-night-text);border-color:var(--ink-night-line)}
+.skin-ink-night .stat-track{background:#91a5b22b}.skin-ink-night .stat-track i{background:linear-gradient(90deg,var(--ink-night-accent),var(--ink-night-accent-soft))}
+.skin-ink-night .note-card{background:#26333d;color:var(--ink-night-text);box-shadow:0 8px 25px #0007}.skin-ink-night .note-card:nth-child(2n){background:#2b3643}
+.skin-ink-night .editor-footer{background:#0d151deb;color:var(--ink-night-muted)}
+.skin-ink-night .overlay{background:#080b11bd}
+.skin-ink-night .dialog h3{color:var(--ink-night-accent-soft)}.skin-ink-night .dialog p{color:var(--ink-night-muted)}
+.skin-ink-night .danger,.skin-ink-night .settings-danger strong{color:#e3a69a}
+.skin-ink-night #toast{background:#1a242d;color:var(--ink-night-text);border-color:var(--ink-night-line)}
+@media(prefers-reduced-motion:reduce){.skin-ink-night .home-stage[data-swipe] .ink-orb-wrap{animation:none}}

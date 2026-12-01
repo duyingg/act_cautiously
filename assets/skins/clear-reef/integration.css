@@ -1,0 +1,39 @@
+/* Program layout for the art team's Clear Reef skin. Original skin.css and skin.js stay untouched. */
+body.skin-clear-reef{--bg:#8ed4d7;--paper:#f8fff9df;--ink:#214b54;--muted:#496e70;--green:#317c86;--soft:#def3ed;--line:#40777e4a;--lime:#d2ece7;--shadow:0 14px 34px #175e6624;background:#8ed4d7 url('./assets/sunlit-reef.png') center / cover fixed no-repeat;color:var(--reef-ink)}
+.skin-clear-reef .shell{background:transparent;color:var(--reef-ink)}
+.skin-clear-reef .home-header.reef-header{position:absolute;top:0;left:0;right:0;z-index:5;padding:max(25px,env(safe-area-inset-top)) 25px 0;color:var(--reef-ink)}
+.skin-clear-reef .home-brand.reef-brand,.skin-clear-reef .reef-header .reef-text-button{font:500 16px/1.4 Georgia,"Noto Serif SC",serif;letter-spacing:.04em;color:var(--reef-ink)}
+.skin-clear-reef .home-stage.reef-home{position:absolute;inset:0;min-height:100dvh;padding:70px 20px 95px;display:grid;place-items:center;touch-action:pan-y}
+.skin-clear-reef .reef-orb-wrap{translate:0 -5vh}
+.skin-clear-reef .reef-orb-art{filter:var(--skin-emotion-filter,none) drop-shadow(0 13px 16px #235c6447)}
+.skin-clear-reef .emotion-orb-label.reef-orb-label{margin:0;width:auto}
+.skin-clear-reef .root-dots{top:76%}.skin-clear-reef .root-dot{background:#496e7080;box-shadow:none}.skin-clear-reef .root-dot.active{background:var(--reef-accent);box-shadow:0 0 10px var(--reef-accent)}
+.skin-clear-reef .home-stage[data-swipe=left] .reef-orb-wrap{animation:reef-swipe-left .3s ease-out both}.skin-clear-reef .home-stage[data-swipe=right] .reef-orb-wrap{animation:reef-swipe-right .3s ease-out both}
+body.skin-clear-reef[data-swipe-effect=none] .home-stage[data-swipe] .reef-orb-wrap{animation:none}body.skin-clear-reef[data-swipe-effect=fade] .home-stage[data-swipe] .reef-orb-wrap{animation:reef-swipe-fade .3s ease-out both}
+@keyframes reef-swipe-left{from{opacity:.4;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}@keyframes reef-swipe-right{from{opacity:.4;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}@keyframes reef-swipe-fade{from{opacity:.25}to{opacity:1}}
+.skin-clear-reef .header,.skin-clear-reef .edit-header,.skin-clear-reef .settings-header{background:transparent;backdrop-filter:none;color:var(--reef-ink)}
+.skin-clear-reef .header .back,.skin-clear-reef .edit-header .back,.skin-clear-reef .settings-header .back,.skin-clear-reef .edit-header strong,.skin-clear-reef .settings-header h1,.skin-clear-reef .header-center,.skin-clear-reef .home-edit,.skin-clear-reef .home-settings,.skin-clear-reef .edit-button,.skin-clear-reef .text-button{color:var(--reef-ink)}
+.skin-clear-reef .edit-button{background:transparent;border:0;box-shadow:none}
+.skin-clear-reef .state-name h1,.skin-clear-reef .review-header h1,.skin-clear-reef .review-stats h2,.skin-clear-reef .review-history h2,.skin-clear-reef .review-notes h2{color:var(--reef-ink)}
+.skin-clear-reef .state-content{padding-top:0}
+.skin-clear-reef .reminder.reef-panel,.skin-clear-reef .why-panel.reef-panel{background:var(--reef-surface);border:1px solid var(--reef-line);color:var(--reef-ink);box-shadow:0 14px 34px #175e6624;backdrop-filter:blur(12px)}
+.skin-clear-reef .reminder .words{color:var(--reef-ink)}.skin-clear-reef .why-panel h2.reef-panel-title{color:var(--reef-accent)}
+.skin-clear-reef .why-question.reef-bubble{display:block;max-width:100%;width:max-content;margin:0 0 16px;font-size:18px}
+.skin-clear-reef #why-form.reef-input-row{display:flex;flex-direction:row;align-items:flex-end;gap:8px;padding:8px;background:var(--reef-surface-strong);border:1px solid var(--reef-line)}
+.skin-clear-reef #why-input.reef-input{width:auto;flex:1;min-height:56px;max-height:160px;border:0;background:transparent;color:var(--reef-ink);padding:10px 8px}.skin-clear-reef #why-form .reef-button{align-self:flex-end;min-width:70px;min-height:44px}
+.skin-clear-reef .warning,.skin-clear-reef .searchbar,.skin-clear-reef .result,.skin-clear-reef .empty,.skin-clear-reef .tree-editor,.skin-clear-reef .tree-edit-row,.skin-clear-reef .settings-group,.skin-clear-reef .backup-card,.skin-clear-reef .dialog,.skin-clear-reef .more-fields,.skin-clear-reef .concept-name,.skin-clear-reef .concept-reminder,.skin-clear-reef .field,.skin-clear-reef .concept-option,.skin-clear-reef .note-input,.skin-clear-reef .draft-card{background:var(--reef-surface);border:1px solid var(--reef-line);color:var(--reef-ink);box-shadow:0 10px 32px #175e661f;backdrop-filter:blur(12px)}
+.skin-clear-reef .settings-group{border-radius:20px}
+.skin-clear-reef .searchbar input,.skin-clear-reef .concept-name,.skin-clear-reef .concept-reminder,.skin-clear-reef .field,.skin-clear-reef .note-input,.skin-clear-reef .text-preview,.skin-clear-reef .stat-name,.skin-clear-reef .stat-count,.skin-clear-reef .stat-rate,.skin-clear-reef .session-row strong,.skin-clear-reef .note-card p{color:var(--reef-ink)}
+.skin-clear-reef input::placeholder,.skin-clear-reef textarea::placeholder{color:var(--reef-muted)}
+.skin-clear-reef .search-icon,.skin-clear-reef .result strong,.skin-clear-reef .tree-name,.skin-clear-reef .concept-label,.skin-clear-reef .more-fields summary,.skin-clear-reef .settings-group h2,.skin-clear-reef .settings-row,.skin-clear-reef .settings-link,.skin-clear-reef .settings-static,.skin-clear-reef .backup-card h3,.skin-clear-reef .review-section-title h2{color:var(--reef-ink)}
+.skin-clear-reef .scope-note,.skin-clear-reef .skin-description,.skin-clear-reef .skin-status,.skin-clear-reef .skin-control,.skin-clear-reef .settings-row small,.skin-clear-reef .settings-link small,.skin-clear-reef .settings-footnote,.skin-clear-reef .backup-card p,.skin-clear-reef .quiet,.skin-clear-reef .draft-state,.skin-clear-reef .review-empty,.skin-clear-reef .result-path,.skin-clear-reef .search-meta{color:var(--reef-muted)}
+.skin-clear-reef .settings-row,.skin-clear-reef .settings-link,.skin-clear-reef .settings-static,.skin-clear-reef .stat-row,.skin-clear-reef .session-row{border-color:var(--reef-line)}
+.skin-clear-reef .settings-row select,.skin-clear-reef .preference-card select,.skin-clear-reef .skin-control input[type=color],.skin-clear-reef .text-preview{background:#def3ed;color:var(--reef-ink);border:1px solid var(--reef-line)}
+.skin-clear-reef .skin-control input[type=range]{accent-color:var(--reef-accent)}.skin-clear-reef .skin-mode button.active{background:#d2ece7;color:var(--reef-ink);border-color:var(--reef-accent)}
+.skin-clear-reef .primary,.skin-clear-reef .secondary,.skin-clear-reef .note-save,.skin-clear-reef .clear-search,.skin-clear-reef .move{background:var(--reef-accent);color:#f9fffb;border:1px solid var(--reef-accent);box-shadow:none}
+.skin-clear-reef .quiet-button,.skin-clear-reef .skin-clear,.skin-clear-reef .tool-row,.skin-clear-reef .add-note{background:#f4f5e9;color:var(--reef-ink);border-color:var(--reef-line)}
+.skin-clear-reef .stat-track{background:#496e7030}.skin-clear-reef .stat-track i{background:var(--reef-accent)}
+.skin-clear-reef .note-card{background:#def3ed;color:var(--reef-ink)}.skin-clear-reef .editor-footer{background:#8ed4d7e8;color:var(--reef-muted)}.skin-clear-reef .overlay{background:#1c2a2099}
+.skin-clear-reef .dialog h3{color:var(--reef-accent)}.skin-clear-reef .dialog p{color:var(--reef-muted)}.skin-clear-reef .danger,.skin-clear-reef .settings-danger strong{color:#a05250}.skin-clear-reef #toast{background:#f4f5e9;color:var(--reef-ink);border-color:var(--reef-line)}
+@media(prefers-reduced-motion:reduce){.skin-clear-reef .home-stage[data-swipe] .reef-orb-wrap{animation:none}}
+

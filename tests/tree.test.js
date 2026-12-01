@@ -1,0 +1,25 @@
+const assert=require('node:assert/strict');
+const T=require('../assets/tree.js'),M=require('../assets/engine.js');
+const tree=T.fromPersonal(M.initial());
+assert.equal(T.validate(tree),null);
+assert.equal(tree.children.length,8);
+assert.ok(tree.children.every(n=>!n.body&&n.warning&&n.children.length===0));
+const custom=T.update(tree,'branch-angry',{body:'我写给自己的话'});
+assert.equal(T.find(custom,'branch-angry').body,'我写给自己的话');
+assert.equal(T.find(tree,'branch-angry').body,'');
+const old=T.copy(tree);old.children[0].body='先别急着回应。\n\n把想说的话写下来，留一点时间再看。';old.children[0].warning='现在不要用一句狠话，替自己做一个很难收回的决定。';
+old.children[0].children.push({id:'branch-angry-action-0-reply',title:'回复一个人',body:'我现在有点情绪，想晚一点再聊。\n\n我在意的是这件事：……\n我希望我们接下来能……',warning:'',keywords:'',private:false,children:[]});
+old.children[0].children.push({id:'my-note',title:'我自己的内容',body:'保留',warning:'',keywords:'',private:false,children:[]});
+const cleaned=T.removeLegacyPresets(old);assert.equal(cleaned.changed,true);
+assert.equal(cleaned.root.children[0].body,'');assert.equal(cleaned.root.children[0].warning,'');
+assert.equal(cleaned.root.children[0].children.length,1);assert.equal(cleaned.root.children[0].children[0].id,'my-note');
+assert.equal(old.children[0].children.length,2);
+const edited=T.copy(old);edited.children[0].body='我自己改写的提醒';edited.children[0].children[0].body='自己改写的回复';
+const migrated=T.readBackup(JSON.stringify({treebook:{root:edited}})).root;
+assert.equal(migrated.children[0].body,'我自己改写的提醒');
+assert.equal(migrated.children[0].children[0].body,'自己改写的回复');
+assert.equal(migrated.children[0].warning,'');
+assert.deepEqual(T.readBackup(JSON.stringify({treebook:{root:old}})).root,cleaned.root);
+assert.throws(()=>T.readBackup('{broken'),/JSON/);
+console.log('PASS: 八种默认警示词、旧文案和默认回复迁移、用户修改内容与备份保留');
+

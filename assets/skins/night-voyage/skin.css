@@ -1,0 +1,104 @@
+/* 夜航 v3 — 潮汐纹理与背景使用同一绘画语言。 */
+.skin-night-voyage {
+  --night-ink: #edf5f4;
+  --night-muted: #a7bbc5;
+  --night-line: rgba(170, 215, 219, .28);
+  --night-glass: rgba(8, 27, 47, .72);
+  --night-glass-strong: rgba(8, 24, 43, .88);
+  --night-accent: #75d3d1;
+  --night-accent-soft: #b5f1df;
+  --night-gold: #dfc58b;
+  --night-orb-core: #3b9ba7;
+  --night-orb-edge: #0a405c;
+  color: var(--night-ink);
+  background: #071525 url("./assets/night-sea.png") center center / cover no-repeat;
+  color-scheme: dark;
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  min-height: 100dvh;
+  position: relative;
+  isolation: isolate;
+}
+
+.skin-night-voyage[data-emotion="warm"] { --night-accent:#e4a98d; --night-accent-soft:#f5d3ae; --night-orb-core:#bc705e; --night-orb-edge:#603d60; }
+.skin-night-voyage[data-emotion="low"] { --night-accent:#9fb7d5; --night-accent-soft:#c4d6e7; --night-orb-core:#5a789e; --night-orb-edge:#263d67; }
+.skin-night-voyage[data-emotion="bright"] { --night-accent:#e5cd85; --night-accent-soft:#fff1b6; --night-orb-core:#b8a35d; --night-orb-edge:#625566; }
+.skin-night-voyage[data-emotion="violet"] { --night-accent:#c9b2e6; --night-accent-soft:#e4d4f7; --night-orb-core:#8872ae; --night-orb-edge:#473d70; }
+
+.skin-night-voyage .night-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(3,12,29,.25), transparent 34%, rgba(3,12,29,.2) 78%, rgba(3,12,29,.53));
+}
+
+.skin-night-voyage .night-header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding: max(24px, env(safe-area-inset-top)) 25px 0; }
+.skin-night-voyage .night-brand { color:var(--night-ink); font: 500 19px/1.4 Georgia, "Noto Serif SC", serif; letter-spacing:.18em; }
+.skin-night-voyage .night-text-button { color:var(--night-ink); background:transparent; border:0; min-width:44px; min-height:44px; padding:9px 4px; font:inherit; cursor:pointer; }
+.skin-night-voyage .night-text-button:hover { color:var(--night-accent-soft); }
+.skin-night-voyage :focus-visible { outline:2px solid var(--night-gold); outline-offset:4px; }
+
+.skin-night-voyage .night-home { min-height: min(720px, calc(100dvh - 85px)); display:grid; place-items:center; position:relative; padding:32px 20px 105px; }
+/* Optional chat, input and button treatment. */
+.skin-night-voyage .night-panel { background:var(--night-glass); border:1px solid var(--night-line); border-radius:24px; box-shadow:0 16px 44px rgba(0,8,24,.28); backdrop-filter:blur(18px); }
+.skin-night-voyage .night-panel-title { margin:0 0 14px; color:var(--night-gold); font:500 16px/1.5 Georgia, "Noto Serif SC", serif; letter-spacing:.08em; }
+.skin-night-voyage .night-chat { display:flex; flex-direction:column; gap:12px; }
+.skin-night-voyage .night-bubble { max-width:88%; padding:13px 16px; border-radius:17px; line-height:1.65; font-size:15px; overflow-wrap:anywhere; }
+.skin-night-voyage .night-bubble--assistant { align-self:flex-start; background:rgba(15,47,67,.88); border:1px solid rgba(121,198,203,.24); color:var(--night-ink); border-bottom-left-radius:5px; }
+.skin-night-voyage .night-bubble--user { align-self:flex-end; background:color-mix(in srgb, var(--night-accent) 25%, #12334b); border:1px solid color-mix(in srgb, var(--night-accent) 52%, transparent); color:#f7fcf9; border-bottom-right-radius:5px; }
+.skin-night-voyage .night-input-row { display:flex; align-items:flex-end; gap:10px; padding:9px; background:var(--night-glass-strong); border:1px solid var(--night-line); border-radius:20px; box-shadow:0 8px 30px rgba(0,8,24,.3); }
+.skin-night-voyage .night-input { flex:1; min-width:0; min-height:45px; max-height:160px; resize:vertical; border:0; outline:0; padding:10px 12px; background:transparent; color:var(--night-ink); font:inherit; font-size:15px; line-height:1.5; }
+.skin-night-voyage .night-input::placeholder { color:var(--night-muted); }
+.skin-night-voyage .night-input:focus-visible { outline:2px solid var(--night-gold); outline-offset:-2px; border-radius:11px; }
+.skin-night-voyage .night-button { min-height:44px; padding:10px 17px; border:1px solid color-mix(in srgb, var(--night-accent) 72%, white); border-radius:13px; background:linear-gradient(135deg, var(--night-accent-soft), var(--night-accent)); color:#092535; font:inherit; font-size:14px; font-weight:600; line-height:1.3; cursor:pointer; box-shadow:0 5px 16px color-mix(in srgb, var(--night-accent) 22%, transparent); }
+.skin-night-voyage .night-button:hover { filter:brightness(1.1); }
+.skin-night-voyage .night-button:active { transform:translateY(1px); }
+.skin-night-voyage .night-button:disabled { opacity:.48; cursor:not-allowed; }
+.skin-night-voyage .night-button--quiet { background:rgba(24,57,74,.65); color:var(--night-ink); border-color:var(--night-line); box-shadow:none; }
+
+/* Burst layer is placed on document.body by skin.js so it survives route changes. */
+.night-burst-layer { position:fixed; inset:0; z-index:9999; pointer-events:none; overflow:hidden; }
+
+@media (max-width:360px) { .skin-night-voyage .night-header { padding-left:18px; padding-right:18px; } .skin-night-voyage .night-bubble { max-width:94%; } }
+@media (prefers-reduced-motion:reduce) {
+  .skin-night-voyage .night-orb, .skin-night-voyage .night-orb-tide { animation:none!important; }
+  .night-burst-layer { display:none!important; }
+}
+
+/* 海潮球：透明原图与夜海底图保持同一笔触，文字由程序覆盖。 */
+.skin-night-voyage { --night-hue:0deg; }
+.skin-night-voyage[data-emotion="warm"] { --night-hue:135deg; }
+.skin-night-voyage[data-emotion="low"] { --night-hue:-20deg; }
+.skin-night-voyage[data-emotion="bright"] { --night-hue:35deg; }
+.skin-night-voyage[data-emotion="violet"] { --night-hue:80deg; }
+.skin-night-voyage .night-orb-wrap { position:relative; display:grid; place-items:center; width:clamp(270px,80vw,360px); aspect-ratio:1; }
+.skin-night-voyage .night-orb-wrap::after { content:""; position:absolute; left:25%; right:25%; bottom:9%; height:6%; border-radius:50%; background:rgba(51,157,178,.22); filter:blur(19px); pointer-events:none; }
+.skin-night-voyage .night-orb { position:relative; isolation:isolate; display:grid; place-items:center; width:100%; height:100%; padding:21%; border:0; border-radius:50%; background:transparent; color:#f5f9f2; text-align:center; font:500 clamp(25px,7vw,36px)/1.3 Georgia,"Noto Serif SC",serif; cursor:pointer; -webkit-tap-highlight-color:transparent; animation:night-tide-drift 8.2s ease-in-out infinite; }
+.skin-night-voyage .night-orb-art { position:absolute; inset:0; z-index:0; background:url("./assets/tide-orb.png") center / contain no-repeat; filter:hue-rotate(var(--night-hue)) drop-shadow(0 0 17px rgba(91,203,210,.34)) drop-shadow(0 17px 22px rgba(0,6,22,.38)); pointer-events:none; }
+.skin-night-voyage .night-orb-tide { position:absolute; inset:24%; z-index:1; border-radius:50%; background:conic-gradient(from 70deg,transparent 0 42%,rgba(139,233,221,.24) 55%,transparent 70%); mix-blend-mode:screen; filter:blur(11px); animation:night-tide-turn 13s linear infinite; pointer-events:none; }
+.skin-night-voyage .night-orb-label { position:relative; z-index:2; max-width:82%; overflow-wrap:anywhere; padding:7px 10px; color:#f6fbf4; letter-spacing:.07em; text-shadow:0 2px 9px #00162b,0 0 18px #00162b; }
+.skin-night-voyage .night-orb:hover .night-orb-art { filter:hue-rotate(var(--night-hue)) brightness(1.08) drop-shadow(0 0 22px rgba(91,203,210,.42)) drop-shadow(0 17px 22px rgba(0,6,22,.38)); }
+.skin-night-voyage .night-orb.is-bursting { opacity:0; animation:none; transition:opacity .14s ease; }
+.skin-night-voyage .night-home-caption { position:absolute; bottom:47px; left:0; right:0; color:var(--night-muted); text-align:center; font-size:12px; letter-spacing:.18em; }
+@keyframes night-tide-drift { 0%,100% { transform:translateY(2px) rotate(-1deg); } 50% { transform:translateY(-5px) rotate(1deg); } }
+@keyframes night-tide-turn { to { transform:rotate(360deg); } }
+
+.night-burst-spray { position:absolute; left:var(--burst-x); top:var(--burst-y); width:var(--spray-size); height:var(--spray-size); border-radius:50%; background:rgba(180,244,232,.87); box-shadow:0 0 9px rgba(102,215,219,.74); transform:translate(-50%,-50%); animation-delay:var(--spray-delay); }
+
+/* 情绪只改变潮球图像的固定取向与取景；所有球沿用同一套潮汐运动。 */
+.skin-night-voyage .night-orb-art { transform:translate(var(--orb-x,0%),var(--orb-y,0%)) rotate(var(--orb-angle,0deg)) scale(var(--orb-scale,1)); }
+.skin-night-voyage[data-orb-variant=angry] { --orb-angle:-13deg;--orb-scale:1.045;--orb-x:1%;--orb-y:-1%; }
+.skin-night-voyage[data-orb-variant=anxious] { --orb-angle:8deg;--orb-scale:1.025;--orb-x:-1%;--orb-y:1%; }
+.skin-night-voyage[data-orb-variant=excited] { --orb-angle:19deg;--orb-scale:1.055;--orb-x:1%;--orb-y:-2%; }
+.skin-night-voyage[data-orb-variant=tired] { --orb-angle:-5deg;--orb-scale:.97;--orb-x:-1%;--orb-y:2%; }
+.skin-night-voyage[data-orb-variant=irritable] { --orb-angle:-20deg;--orb-scale:1.02;--orb-x:2%;--orb-y:1%; }
+.skin-night-voyage[data-orb-variant=afraid] { --orb-angle:13deg;--orb-scale:.985;--orb-x:-2%;--orb-y:-1%; }
+.skin-night-voyage[data-orb-variant=low] { --orb-angle:2deg;--orb-scale:.96;--orb-x:0%;--orb-y:2%; }
+.skin-night-voyage[data-orb-variant=downfall] { --orb-angle:-18deg;--orb-scale:.975;--orb-x:-1%;--orb-y:2%; }
+
+/* 整套夜航统一使用向内旋拢的潮涡转场。 */
+.night-burst-whorl { position:absolute;left:var(--burst-x);top:var(--burst-y);width:var(--burst-size);height:var(--burst-size);background:url("./assets/tide-orb.png") center/contain no-repeat;filter:hue-rotate(var(--night-hue,0deg));animation:night-whorl .78s cubic-bezier(.62,.05,.83,.58) both; }
+.night-burst-layer .night-burst-spray { animation:night-spray-vortex .72s ease-in both;animation-delay:var(--spray-delay); }
+@keyframes night-whorl { 0%{opacity:1;transform:translate(-50%,-50%) rotate(0) scale(1)}65%{opacity:.85;transform:translate(-50%,-50%) rotate(200deg) scale(.72)}100%{opacity:0;transform:translate(-50%,-50%) rotate(570deg) scale(.08)} }
+@keyframes night-spray-vortex { 0%{opacity:0;transform:translate(calc(-50% + var(--spray-x)),calc(-50% + var(--spray-y))) scale(.4)}30%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) rotate(360deg) scale(.1)} }
+
